@@ -269,9 +269,11 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
     <h3>Invited Presentations &amp; Conference Activity</h3>
     <ul class="plain">
       <li>FENS Regional Meeting 2027, Istanbul, Türkiye <strong>(Symposium Chair: Cellular Senescence and Ageing in the Brain: From Mechanisms to Interventions)</strong></li>
+      <li>Ibero-American ICSA Meeting (IberoICSA) 2027, Mexico City, Mexico <strong>(Invited Speaker)</strong></li>
+      <li>Skin Physiology International Meeting (SPIM) 2026, Vichy, France <strong>(Invited Speaker)</strong></li>
       <li>EACR Conference: Chromosomes in Crisis 2026, Berlin, Germany <strong>(EACR Travel Grant)</strong></li>
       <li>Cold Spring Harbor Laboratory Meeting: Mechanisms of Aging 2026, NY, USA</li>
-      <li>Young ICSA Symposium 2026, Salamanca, Spain</li>
+      <li>Young ICSA Symposium 2026, Salamanca, Spain <strong>(Invited Round Table Speaker)</strong></li>
       <li>3rd International SENESCEL Conference 2026, Salamanca, Spain <strong>(Best Poster Award)</strong></li>
       <li>Montagna Symposium 2025, Gleneden Beach, OR, USA <strong>(Directors' Award)</strong></li>
       <li>Immunology, Metabolism and Ageing FEBS Advanced Course 2025, Matrei am Brenner, Austria <strong>(IUBMB Transcontinental travel fund)</strong></li>
@@ -309,6 +311,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
       <li>2025–present — Mechanisms of Ageing and Development (Reviewer)</li>
     </ul>
 
+    <h3>Professional Development</h3>
+    <ul class="plain"><li>2026 — CZ Biohub Bootcamp</li></ul>
+
     <h3>Certifications</h3>
     <ul class="plain"><li>2022 — FELASA-A Certification: qualified to perform and supervise animal research in accordance with European ethical and welfare standards</li></ul>
 
@@ -328,6 +333,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
   <div class="panel-inner">
     <h2>Prizes, Awards &amp; Scholarships</h2>
     <span class="subhead">Chronological</span>
+    <div class="list-row"><div class="yr">2026</div><div>Nominated by the University of Bonn for the 76th Lindau Nobel Laureate Meeting (Physiology or Medicine), 2027, Lindau, Germany</div></div>
     <div class="list-row"><div class="yr">2026</div><div>EACR Travel Grant, Chromosomes in Crisis, Berlin, Germany</div></div>
     <div class="list-row"><div class="yr">2026</div><div>Best Poster Award, 3rd International SENESCEL Conference, Salamanca, Spain</div></div>
     <div class="list-row"><div class="yr">2026</div><div>SENESCENCE2030 COST Action YRIC Grant</div></div>
@@ -386,8 +392,8 @@ const filterBar=(host,rows,opts,after)=>{let cur='all',q='';const bar=document.c
 
 const news=$$('.news-item'),nk='talk award talk talk pub talk award pub job press award award award job'.split(' ');news.forEach((n,i)=>n.dataset.k=nk[i]||'');
 filterBar(news[0],news,[['all','All'],['pub','Publications'],['award','Awards'],['talk','Talks and meetings'],['job','Positions']]);
-const aw=$$('.list-row');aw.forEach(r=>{const t=r.textContent;r.dataset.k=/Travel/.test(t)?'travel':/Best|Directors/.test(t)?'prize':'grant'});
-filterBar(aw[0],aw,[['all','All'],['prize','Prizes'],['travel','Travel awards'],['grant','Grants and scholarships']]);
+const aw=$$('.list-row');aw.forEach(r=>{const t=r.textContent;r.dataset.k=/Travel/.test(t)?'travel':/Best|Directors|Nominated/.test(t)?'prize':'grant'});
+filterBar(aw[0],aw,[['all','All'],['prize','Prizes and nominations'],['travel','Travel awards'],['grant','Grants and scholarships']]);
 
 /* ---------- publications ---------- */
 const pubs=$$('.pub');
@@ -417,8 +423,9 @@ const P=[['Quito, Ecuador',-.18,-78.47,'BSc in Biology, International University
 ['Rochester, MN, USA',44.02,-92.47,'Postdoctoral Research Fellow, Mayo Clinic (2025 to 2026)',1],
 ['Bonn, Germany',50.73,7.1,'Postdoctoral Researcher, DZNE and University Hospital Bonn (since 2026)',1],
 ['Ashburn, VA, USA',39.07,-77.47,'Visiting Researcher, HHMI Janelia Research Campus (2022)'],
+['Mexico City, Mexico',19.43,-99.13,'Invited speaker, IberoICSA (March 2027)'],
 ['Istanbul, Türkiye',41.01,28.98,'Symposium chair, FENS Regional Meeting (May 2027)'],
-['Berlin, Germany',52.52,13.4,'EACR Conference: Chromosomes in Crisis (2026)'],['Vichy, France',46.13,3.42,'Skin Physiology International Meeting (2026)'],
+['Berlin, Germany',52.52,13.4,'EACR Conference: Chromosomes in Crisis (2026)'],['Vichy, France',46.13,3.42,'Invited speaker, Skin Physiology International Meeting (2026)'],
 ['Cold Spring Harbor, NY, USA',40.87,-73.46,'Mechanisms of Aging (2026)'],['Gleneden Beach, OR, USA',44.88,-124.03,'Montagna Symposium (2025)'],
 ['Matrei am Brenner, Austria',47.13,11.45,'FEBS Advanced Course: Immunology, Metabolism and Ageing (2025)'],['Singapore',1.35,103.8,'FEBS-IUBMB-ENABLE Conference (2024)'],
 ['Puerto Varas, Chile',-41.32,-72.98,'ICSA Conference (2024)'],['Uppsala, Sweden',59.86,17.64,'ESDR (2024)'],['Krems, Austria',48.41,15.6,'Austrian Cluster for Tissue Regeneration Meeting (2024)'],
