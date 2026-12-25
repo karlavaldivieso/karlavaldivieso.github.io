@@ -86,8 +86,8 @@ h2{font:var(--w) clamp(34px,4.6vw,56px)/1.05 var(--disp);margin:0 0 6px;letter-s
 .key{color:var(--mut);font-size:14px;margin:0 0 28px;min-height:3.2em}
 .pub{border-top:1px solid var(--line);padding:22px 0;transition:background .3s}
 .pub.flash{background:var(--bg2)}
-.pub{display:grid;grid-template-columns:84px minmax(0,1fr)}.pub-num{width:64px;height:64px;margin-top:-10px}
-@media(max-width:640px){.pub{grid-template-columns:58px minmax(0,1fr)}.pub-num{width:50px;height:50px;margin-left:-4px}}
+.pub{display:grid;grid-template-columns:44px minmax(0,1fr)}.pub-num{color:var(--acc);font:var(--w) 23px/1.3 var(--disp)}
+@media(max-width:640px){.pub{grid-template-columns:30px minmax(0,1fr)}.pub-num{font-size:20px}}
 .pub-title{font:var(--w) 23px/1.3 var(--disp);max-width:36em}.pub-title a{text-decoration-color:var(--mut);text-decoration-thickness:1px;text-underline-offset:5px}
 .acts{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}.acts a{color:var(--acc);text-underline-offset:4px;text-decoration-thickness:1px;padding:10px 0}
 .pub-meta{color:var(--mut);margin-top:6px}.pub-meta strong{color:var(--ink)}
@@ -123,10 +123,6 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
 .years button{width:44px;height:44px;padding:0;border-radius:50%;border:2px solid var(--acc);background:none;color:var(--ink);font:500 16px/1 var(--body);cursor:pointer;transition:transform .2s,box-shadow .2s}
 .years button.first{background:var(--acc);color:var(--bg)}
 .years button:hover,.years button.on{transform:scale(1.14);box-shadow:0 0 0 3px var(--ink)}.years button.off{opacity:.18}
-.pub-num{position:relative;display:grid;place-items:center;font:500 20px/1 var(--body);color:var(--ink)}
-.pub-num span{position:relative}
-.cell{position:absolute;inset:0;width:100%;height:100%;opacity:.34}
-.cell path{stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}.cell .bo{fill:var(--acc)}
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem('kv-mode')==='light'?'light':'dark'}catch(e){}</script></head><body>
 <nav><div class="wrap"><div class="brand"><span class="dot"></span>Dr. Karla Valdivieso</div><ul class="tabs"><li><button class="tab" data-tab="home">Home</button></li><li><button class="tab" data-tab="news">News</button></li><li><button class="tab" data-tab="publications">Publications</button></li><li><button class="tab" data-tab="cv">CV</button></li><li><button class="tab" data-tab="awards">Awards</button></li><li><button class="tab" data-tab="contact">Contact</button></li></ul><button class="mode" id="mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"/></svg><span id="mode-t">Light</span></button></div></nav>
 <div class="panel active" id="panel-home">
@@ -409,21 +405,6 @@ pubs.forEach((p,i)=>{const m=$('.pub-meta',p),first=/^Valdivieso/.test(m.textCon
   const b=document.createElement('button');b.className='more';b.onclick=()=>open(p,!p.classList.contains('open'));const d=document.createElement('div'),l=$('.pub-title a',p),o=document.createElement('a');d.className='acts';o.href=l.href;o.target='_blank';o.rel='noopener';o.textContent='Read on PubMed';o.setAttribute('aria-label','Read on PubMed: '+l.textContent);const v=o.cloneNode();v.href=l.dataset.doi;v.textContent='Journal page';v.setAttribute('aria-label','Journal page: '+l.textContent);d.append(o,v,b);note.before(d);p.btn=b});
 const open=(p,o)=>{p.classList.toggle('open',o);p.btn.textContent=o?'Hide summary':'Read summary';p.btn.setAttribute('aria-expanded',o)};
 pubs.forEach((p,i)=>open(p,i===1));
-/* one cell drawing per publication, chosen to match its topic; [name, processes, body, details] */
-const ray=(n,r0,r1,f,o=0)=>{let d='';for(let i=0;i<n;i++){const a=i/n*6.283+o,l=r1-(i%3)*2.5,P=(r,b)=>(Math.cos(b)*r).toFixed(1)+' '+(Math.sin(b)*r).toFixed(1),m=(r0+l)/2+2;d+=`M${P(r0,a)}L${P(m,a+.05)}`;if(f)d+=`M${P(m,a+.05)}L${P(l,a+f)}M${P(m,a+.05)}L${P(l,a-f)}`;else d+=`L${P(l,a)}`}return d};
-const dots=a=>a.map(([x,y,r])=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`).join('');
-const CELLS=[
-['keratinocyte',ray(18,20,28,0,.17),'M-11 -22Q0 -25 12 -21Q20 -12 24 0Q20 12 12 21Q0 25 -12 21Q-20 12 -24 0Q-20 -12 -11 -22Z',''],
-['senescent cell','','M-29 4C-31 -9 -20 -12 -15 -21C-7 -29 5 -20 13 -24C24 -25 23 -11 29 -5C34 5 23 10 20 18C12 28 3 19 -7 24C-19 27 -20 13 -29 4Z',dots([[-20,1,2.4],[-14,-13,2],[17,-13,2.6],[21,3,1.9],[-9,17,2.3],[11,17,2]])],
-['migrating skin cell','','M-26 -3C-15 -7 -12 -19 3 -25C19 -29 30 -14 30 0C30 14 19 29 3 25C-12 19 -15 7 -26 3Z','M17 -19Q26 0 17 19'],
-['pyramidal neuron','M0 -14L0 -23M0 -23L-9 -31M0 -23L9 -31M-14 13L-24 18M-24 18L-31 14M-24 18L-27 27M14 13L24 18M24 18L31 14M24 18L27 27M0 14L1 31','M0 -23C5 -15 13 2 18 13C10 18 -10 18 -18 13C-13 2 -5 -15 0 -23Z',''],
-['astrocyte',ray(9,12,31,.2,.2),'M-13 -5C-9 -15 4 -16 11 -10C17 -3 15 9 6 13C-3 17 -15 11 -15 3Z',''],
-['melanocyte','M-10 -8Q-20 -14 -23 -27M7 -11Q14 -18 14 -30M13 2Q24 0 30 -8M9 11Q18 18 20 29M-9 11Q-14 20 -25 24'+dots([[-23,-27,1.6],[14,-30,1.6],[30,-8,1.6],[20,29,1.6],[-25,24,1.6]]),'M-14 -4C-11 -14 3 -17 11 -10C18 -2 14 11 5 14C-5 17 -17 8 -14 -4Z',''],
-['fibroblast','','M-32 17C-21 6 -17 -13 -2 -15C13 -17 18 -9 32 -18C24 -3 18 13 3 15C-12 17 -19 10 -32 17Z',''],
-['dividing cell','','M0 -13C7 -21 28 -20 29 0C28 20 7 21 0 13C-7 21 -28 20 -29 0C-28 -20 -7 -21 0 -13Z','M-19 -6L-19 6M-15 -5L-15 5M19 -6L19 6M15 -5L15 5'],
-['cell in apoptosis','','M-16 -3C-16 -13 -6 -17 2 -16C12 -16 17 -7 16 2C16 12 7 17 -2 16C-12 16 -17 7 -16 -3Z',dots([[-20,-13,5],[-6,-23,4],[13,-20,6],[24,-3,4.5],[19,16,5],[1,24,5],[-19,17,5.5],[-26,3,3]])]];
-const art=i=>{const c=CELLS[i];return`<svg class="cell" viewBox="-34 -34 68 68" aria-hidden="true"><path d="${c[1]}${i===8?c[3]:''}"/><path class="bo" d="${c[2]}"/></svg>`};
-pubs.forEach((p,i)=>{$('.pub-num',p).innerHTML=art(i)+`<span>${p.n}</span>`});
 const yrs=document.createElement('div');yrs.className='years';const key=document.createElement('p');key.className='key';
 const hint='Each circle is one publication, numbered as in the list. Filled circles are first-author publications. Select one to open its summary.';key.textContent=hint;
 for(const y of [...new Set(pubs.map(p=>p.y))].sort()){const c=document.createElement('div');pubs.filter(p=>p.y===y).forEach(p=>{const b=document.createElement('button'),t=$('.pub-title',p).textContent;b.className=p.first?'first':'';b.textContent=p.n;b.setAttribute('aria-label',p.n+'. '+t);p.dot=b;
