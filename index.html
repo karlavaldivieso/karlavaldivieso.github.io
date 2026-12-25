@@ -119,6 +119,10 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
 .mode:hover{border-color:var(--ink)}.mode svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 [data-theme=dark] .moon,[data-theme=light] .sun{display:none}
 @media(max-width:700px){nav .wrap{position:relative}.mode{position:absolute;right:20px;top:0;height:40px;margin:3px 0}}
+.gene{display:flex;align-items:center;gap:8px;--g:var(--d)}[data-theme=light] .gene{--g:var(--l)}.gene i{width:11px;height:11px;border-radius:50%;background:var(--g);flex:none}
+.gene[aria-pressed]{background:none;color:var(--ink);border-color:var(--line)}.gene[aria-pressed]:hover{border-color:var(--g)}.gene[aria-pressed=false]{color:var(--mut);border-style:dashed}.gene[aria-pressed=false] i{opacity:.2}
+#genes{display:flex;gap:8px;flex-basis:100%}
+@media(max-width:640px){.gene{padding:0 10px;font-size:13px}#genes{gap:6px}}
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem('kv-mode')==='light'?'light':'dark'}catch(e){}</script></head><body>
 <nav><div class="wrap"><div class="brand"><span class="dot"></span>Dr. Karla Valdivieso</div><ul class="tabs"><li><button class="tab" data-tab="home">Home</button></li><li><button class="tab" data-tab="news">News</button></li><li><button class="tab" data-tab="publications">Publications</button></li><li><button class="tab" data-tab="cv">CV</button></li><li><button class="tab" data-tab="awards">Awards</button></li><li><button class="tab" data-tab="contact">Contact</button></li></ul><button class="mode" id="mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"/></svg><span id="mode-t">Light</span></button></div></nav>
 <div class="panel active" id="panel-home">
@@ -129,7 +133,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
           <span class="role"><a href="mailto:karla.valdivieso@dzne.de">karla.valdivieso@dzne.de</a></span>
         </div>
         <div class="kicker">Cellular Senescence · Spatial Omics · Aging · Regeneration</div></div>
-<div class="ctl"><p>Move the slider to age the tissue, then clear the senescent cells, shown in copper. <small>Illustration, not experimental data.</small></p><div class="c-um"><label for="age">Young</label><input type="range" id="age" min="0" max="100" value="35" aria-label="Age of the tissue"><span>Old</span><button class="btn" id="clear">Clear senescent cells</button></div></div></div></div>
+<div class="ctl"><p>Move the lens over the tissue to read the transcripts in each cell type. Age the tissue, then clear the senescent cells and watch <em>Cdkn2a</em> and <em>Cdkn1a</em> disappear. <small>Illustration, not experimental data.</small></p><div class="c-um"><label for="age">Young</label><input type="range" id="age" min="0" max="100" value="35" aria-label="Age of the tissue"><span>Old</span><button class="btn" id="clear">Clear senescent cells</button></div><div id="genes"></div></div></div></div>
 <div class="about wrap"><img class="photo" src="assets/karla.png" alt="Portrait of Dr. Karla Valdivieso"><div class="bio">
           <p>My research focuses on spatial omics approaches, cellular senescence, and the mechanisms of aging, with particular emphasis on tissue regeneration and age-associated dysfunction. I am currently a Postdoctoral Researcher with <a href="https://scholar.google.com/citations?hl=en&user=HLKNMEMAAAAJ" target="_blank" rel="noopener">Prof. Özgün Gökçe</a>, investigating brain aging and neurodegeneration using spatially resolved molecular and cellular approaches. I previously worked with <a href="https://scholar.google.co.uk/citations?user=xEhXNokAAAAJ&hl=en" target="_blank" rel="noopener">Prof. Diana Jurk</a> at the Mayo Clinic, studying the role of senescence in aging and age-related disease.</p>
           <p>I received my Ph.D. in Life Sciences in 2024 at the University of Natural Resources and Life Sciences (BOKU Vienna, Austria) with a dissertation on the relationship between senescent cells and wound healing (supervisor: <a href="https://scholar.google.com/citations?user=EUq8ry4AAAAJ&hl=en" target="_blank" rel="noopener">Dr. Mikołaj Ogrodnik</a>, Ludwig Boltzmann Research Group on Senescence and Healing of Wounds).</p>
@@ -440,9 +444,17 @@ svg.onpointermove=near;svg.onpointerdown=near;pick(4);const ro2=new ResizeObserv
 $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText('karla.valdivieso@dzne.de');e.target.textContent='Email address copied'}catch(x){e.target.textContent='Select the address above to copy it'}setTimeout(()=>e.target.textContent='Copy email address',2200)};
 
 /* ---------- brain tissue on the home page ---------- */
-const cv0=$('#tissue'),c=cv0.getContext('2d'),R=Math.random;
-/* neurons, astrocytes, microglia, T cells, faint nuclei, vessel, senescent cells */
-const C={dark:['#ecebe7','#7f97a5','#a99cc0','#c9d6a8','#30353b','#22262a','#ef9a68'],light:['#2b3036','#5f8296','#8a76ab','#6f8040','#dadddc','#e9ebea','#cf5a22']};
+const cv0=$('#tissue'),c=cv0.getContext('2d'),base=document.createElement('canvas'),R=Math.random;
+/* cell colors: excitatory neuron, astrocyte, microglia, T cell, inhibitory neuron, oligodendrocyte, OPC */
+const C={dark:{t:['#ecebe7','#7f97a5','#a99cc0','#c9d6a8','#e6cf9c','#86b8ac','#c493a6'],nuc:'#30353b',ves:'#22262a',sen:'#ef9a68'},light:{t:['#2b3036','#5f8296','#8a76ab','#6f8040','#8a6a1e','#2f7d6d','#a04f6e'],nuc:'#dadddc',ves:'#e9ebea',sen:'#cf5a22'}};
+/* transcripts: mouse marker genes. [gene, label, color on dark, color on light] */
+const GENES=[['Rbfox3','neurons (NeuN)','#ffffff','#14181c'],['Slc17a7','excitatory neurons','#ffe14d','#957000'],['Gad1','inhibitory neurons','#ff6b6b','#c01f2e'],['Gfap','astrocytes','#5cc8ff','#0b6fa8'],['Cx3cr1','microglia','#b79bff','#6a3fc4'],['Mbp','oligodendrocytes','#3fe0b8','#067a62'],['Pdgfra','OPCs','#ff8fc7','#b52a76'],['Cldn5','endothelial cells','#7f9bff','#2f4fd0'],['Cd3e','all T cells (CD3ε)','#c5f06a','#557a08'],['Cd4','CD4 T cells','#f45cff','#a000b8'],['Cd8a','CD8 T cells','#9ff5ff','#00808c'],['Cdkn2a','senescence (p16)','#ff8a3d','#d4430a'],['Cdkn1a','senescence (p21)','#ffc08a','#8f4a1c']];
+const OF=[[0,1],[3],[4],[8],[0,2],[5],[6]],on=GENES.map(()=>true);
+$('#genes').innerHTML=GENES.map((g,i)=>`<button class="btn gene" style="--d:${g[2]};--l:${g[3]}" aria-pressed="true" data-i="${i}"><i></i><span><em>${g[0]}</em> ${g[1]}</span></button>`).join('')+'<button class="btn" id="genes-all">Hide all genes</button>';
+let tc=0,mouse=null,L=null,auto=0,dirty=true,solo=-1;
+const syncG=()=>{$$('.gene').forEach((b,i)=>b.setAttribute('aria-pressed',on[i]));$('#genes-all').textContent=on.some(x=>x)?'Hide all genes':'Show all genes';kick()};
+$$('.gene').forEach((b,i)=>{b.onclick=()=>{on[i]=!on[i];solo=-1;syncG()};b.onpointerenter=e=>{if(e.pointerType==='mouse'&&on[i]){solo=i;kick()}};b.onpointerleave=()=>{solo=-1;kick()}});
+$('#genes-all').onclick=()=>{on.fill(!on.some(x=>x));syncG()};
 let w=0,h=0,D=1,cells=[],links=[],nuclei=[],vessel=[],age=.35,run=0,prev=0,cleared=false,vis=true;
 const twig=(P,x,y,a,len,lv,o)=>{const n=4;let px=x,py=y;P[lv].moveTo(x,y);for(let i=0;i<n;i++){a+=(R()-.5)*o.wob*(lv>1&&o.spine?.6:1);const l=len/n,nx=px+Math.cos(a)*l,ny=py+Math.sin(a)*l,b=a+(R()-.5)*.25;P[lv].quadraticCurveTo(px+Math.cos(b)*l*.5,py+Math.sin(b)*l*.5,nx,ny);
     if(o.spine&&lv<2)for(let k=0;k<2;k++){const t=R(),q=a+(R()<.5?1.4:-1.4),sx=px+(nx-px)*t,sy=py+(ny-py)*t;P[2].moveTo(sx,sy);P[2].lineTo(sx+Math.cos(q)*(3+(1-lv)*1.6),sy+Math.sin(q)*(3+(1-lv)*1.6))}px=nx;py=ny}
@@ -456,35 +468,50 @@ const make=(t,x,y)=>{const P=[new Path2D,new Path2D,new Path2D],o={t,x,y,P,s:0,a
   if(t===1){o.r=7+R()*2.5;o.W=[2.6,1.7,1.1];const m=7+(R()*5|0);for(let i=0;i<m;i++){const a=i/m*6.283+R()*.4;twig(P,Math.cos(a)*3,Math.sin(a)*3,a,18+R()*16,0,{wob:.6})}o.body=blob(o.r,9,.5);o.nuc=blob(o.r*.5,8,.1)}
   if(t===2){o.r=5.5;o.W=[2.3,1.6,1.1];const m=3+(R()*3|0);for(let i=0;i<m;i++){const a=i/m*6.283+R();twig(P,Math.cos(a)*3,Math.sin(a)*3,a,13+R()*9,0,{wob:1.7})}o.body=blob(6.4,8,.3,1.5,.75,R()*3);o.nuc=blob(2.6,7,.1)}
   if(t===3){o.r=8+R()*2.5;o.body=blob(o.r,10,.1);o.nuc=blob(o.r*.68,9,.15)}
+  if(t===4){o.r=11+R()*3;o.W=[2.8,1.9,1.2];const m=4+(R()*2|0);for(let i=0;i<m;i++){const a=i/m*6.283+R()*.6;twig(P,Math.cos(a)*o.r*.8,Math.sin(a)*o.r*.8,a,34+R()*16,1,{wob:.8})}o.body=blob(o.r,8,.22,1.15,.9,R()*3);o.nuc=blob(o.r*.5,8,.1)}
+  if(t===5){o.r=7;o.W=[4.4,1.3,1];const m=5+(R()*3|0);for(let i=0;i<m;i++){const a=i/m*6.283+R()*.5,d=22+R()*16,x1=Math.cos(a)*d,y1=Math.sin(a)*d,s=(R()-.5)*.5-.2,len=9+R()*7;P[1].moveTo(0,0);P[1].quadraticCurveTo(Math.cos(a+.3)*d*.5,Math.sin(a+.3)*d*.5,x1,y1);P[0].moveTo(x1-Math.cos(s)*len,y1-Math.sin(s)*len);P[0].lineTo(x1+Math.cos(s)*len,y1+Math.sin(s)*len)}o.body=blob(o.r,9,.12);o.nuc=blob(o.r*.6,8,.1)}
+  if(t===6){o.r=5.5;o.W=[1.7,1.2,.9];const m=6+(R()*3|0);for(let i=0;i<m;i++){const a=i/m*6.283+R()*.5;twig(P,Math.cos(a)*3,Math.sin(a)*3,a,20+R()*8,1,{wob:1.1})}o.body=blob(5.8,8,.25,1.3,.85,R()*3);o.nuc=blob(2.9,7,.1)}
+  const nrn=t===0||t===4;o.d=[];for(const g of t===3?[8,9+(tc++%2)]:OF[t])for(let k=0;k<(nrn?34:t===3?18:32);k++){const a=R()*6.283,q=nrn?o.r*.5+R()**2*50:o.r*(t===3?.25+(k%6)*.24+R()*.12:.2+R()*3);o.d.push([Math.cos(a)*q,Math.sin(a)*q,g])}
+  o.p=[];for(let k=0;k<34;k++){const a=R()*6.283,q=o.r*(.2+R()*2.2);o.p.push([Math.cos(a)*q,Math.sin(a)*q,k%3===2?12:11])}
   return o};
 const vy=x=>h*(.72-.3*x/w)+Math.sin(x/130)*20;
 const build=()=>{const r=cv0.getBoundingClientRect();if(r.width<2)return;w=r.width;h=r.height;D=Math.min(3,Math.max(2,devicePixelRatio||1));
-  cv0.width=Math.round(w*D);cv0.height=Math.round(h*D);cells=[];
-  const place=(t,n)=>{for(let i=0;i<n;i++){let best=null,bd=-1;for(let k=0;k<24;k++){const x=R()*w,y=R()*(h+30);if(t!==3&&Math.abs(y-vy(x))<24)continue;let d=1e9;cells.forEach(o=>{const q=Math.hypot(o.x-x,(o.y-y)*(t===0?.7:1))*(o.t===t?1:1.7);if(q<d)d=q});if(d>bd){bd=d;best=[x,y]}}if(best)cells.push(make(t,...best))}};
-  const A=w*h/1e4;place(0,A*.24);place(1,A*.3);place(2,A*.26);place(3,A*.16);
+  for(const k of[cv0,base]){k.width=Math.round(w*D);k.height=Math.round(h*D)}L=null;cells=[];
+  const place=(t,n)=>{for(let i=0;i<n;i++){let best=null,bd=-1;for(let k=0;k<24;k++){const x=R()*w,y=R()*(h+30);if(t!==3&&Math.abs(y-vy(x))<24)continue;let d=1e9;cells.forEach(o=>{const q=Math.hypot(o.x-x,(o.y-y)*(t===0?.7:1))*(o.t===t?1:1.5);if(q<d)d=q});if(d>bd){bd=d;best=[x,y]}}if(best)cells.push(make(t,...best))}};
+  const A=w*h/1e4;place(0,A*.19);place(4,A*.09);place(1,A*.2);place(5,A*.15);place(2,A*.18);place(6,A*.11);place(3,A*.15);
   nuclei=[];for(let i=0;i<A*1.6;i++){const x=R()*w,y=R()*h;nuclei.push([x,y,blob(3+R()*6,8,.25,1,.6+R()*.4,R()*3)])}
-  vessel=[];for(let x=-20;x<w+40;x+=52)vessel.push([x,vy(x)+(R()<.5?-13:13)]);
+  vessel=[];for(let x=-20;x<w+40;x+=52){const y=vy(x)+(R()<.5?-13:13),d=[];for(let k=0;k<20;k++)d.push([(R()-.5)*44,(R()-.5)*9]);vessel.push([x,y,d])}
   const N=cells.filter(o=>o.t===0);links=[];N.forEach(a=>{a.out=[];N.map(b=>[Math.hypot(b.x-a.x,b.y-a.y),b]).filter(q=>q[0]>60).sort((p,q)=>p[0]-q[0]).slice(0,3).forEach(([l,b])=>{const k={a,b,l,mx:(a.x+b.x)/2+(R()-.5)*l*.6,my:(a.y+b.y)/2+(R()-.5)*l*.6};a.out.push(k);links.push(k)})});
-  cells.forEach(o=>o.s=sen(o)?1:0);paint();kick()};
-const sen=o=>o.t!==0&&o.t!==3&&!cleared&&o.th<age;
+  cells.forEach(o=>o.s=sen(o)?1:0);dirty=true;kick()};
+const sen=o=>o.t!==0&&o.t!==3&&o.t!==4&&!cleared&&o.th<age;
 const cell=(g,o,col,k=1)=>{g.save();g.translate(o.x,o.y);g.globalAlpha*=k;g.strokeStyle=g.fillStyle=col;if(o.s>.1&&o.t){const z=1+o.s*.35;g.scale(z,z)}
   g.lineCap='round';const f=g.globalAlpha;[2,1,0].forEach(i=>{g.lineWidth=o.W[i];g.globalAlpha=f*[1,.95,.85][i];if(o.t!==3)g.stroke(o.P[i])});g.globalAlpha=f;g.fill(o.body);g.fillStyle=bg;g.globalAlpha=f*.62;g.fill(o.nuc);g.restore()};
 let bg='#000';
 const hexmix=(a,b,t)=>{const q=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)),A=q(a),B=q(b);return`rgb(${A.map((v,i)=>v+(B[i]-v)*t|0)})`};
-const paint=()=>{const g=c,P=C[root.dataset.theme]||C.dark;bg=getComputedStyle(root).getPropertyValue('--bg').trim();g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,w,h);
-  g.fillStyle=P[4];nuclei.forEach(n=>{g.save();g.translate(n[0],n[1]);g.fill(n[2]);g.restore()});
-  g.beginPath();for(let x=-20;x<w+20;x+=12)g.lineTo(x,vy(x));g.lineWidth=30;g.strokeStyle=P[4];g.stroke();g.lineWidth=23;g.strokeStyle=P[5];g.stroke();
-  g.fillStyle=P[1];g.globalAlpha=.5;vessel.forEach(v=>{g.beginPath();g.ellipse(v[0],v[1],10,3,-.15,0,7);g.fill()});
-  g.globalAlpha=.28;g.strokeStyle=P[0];g.lineWidth=1.2;links.forEach(l=>{g.beginPath();g.moveTo(l.a.x,l.a.y);g.quadraticCurveTo(l.mx,l.my,l.b.x,l.b.y);g.stroke()});g.globalAlpha=1;
-  [1,2,3,0].forEach(t=>cells.forEach(o=>{if(o.t===t&&o.a>.02)cell(g,o,o.s>.02?hexmix(P[t],P[6],o.s):P[t],o.a)}))};
-const step=dt=>{let busy=false;cells.forEach(o=>{const t=sen(o)?1:0;if(o.gone){o.a+=(0-o.a)*Math.min(1,dt*5);if((o.gone-=dt)<=0){o.gone=0;o.s=0}busy=true}else{if(Math.abs(t-o.s)>.01||o.a<.99)busy=true;else{o.s=t;o.a=1}o.s+=(t-o.s)*Math.min(1,dt*6);o.a+=(1-o.a)*Math.min(1,dt*1.6)}});paint();return busy};
-const loop=t=>{const dt=Math.min(.05,(t-prev)/1000||.016);prev=t;run=0;if(!cv0.clientWidth||!w)return;const b=step(dt);if(b&&!document.hidden&&vis)go()};
+const paint=()=>{const g=base.getContext('2d'),P=C[root.dataset.theme]||C.dark;bg=getComputedStyle(root).getPropertyValue('--bg').trim();g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,w,h);
+  g.fillStyle=P.nuc;nuclei.forEach(n=>{g.save();g.translate(n[0],n[1]);g.fill(n[2]);g.restore()});
+  g.beginPath();for(let x=-20;x<w+20;x+=12)g.lineTo(x,vy(x));g.lineWidth=30;g.strokeStyle=P.nuc;g.stroke();g.lineWidth=23;g.strokeStyle=P.ves;g.stroke();
+  g.fillStyle=P.t[1];g.globalAlpha=.5;vessel.forEach(v=>{g.beginPath();g.ellipse(v[0],v[1],10,3,-.15,0,7);g.fill()});
+  g.globalAlpha=.28;g.strokeStyle=P.t[0];g.lineWidth=1.2;links.forEach(l=>{g.beginPath();g.moveTo(l.a.x,l.a.y);g.quadraticCurveTo(l.mx,l.my,l.b.x,l.b.y);g.stroke()});g.globalAlpha=1;
+  [5,6,1,2,3,4,0].forEach(t=>cells.forEach(o=>{if(o.t===t&&o.a>.02)cell(g,o,o.s>.02?hexmix(P.t[t],P.sen,o.s):P.t[t],o.a)}))};
+const step=dt=>{let busy=false;cells.forEach(o=>{const t=sen(o)?1:0;if(o.gone){o.a+=(0-o.a)*Math.min(1,dt*5);if((o.gone-=dt)<=0){o.gone=0;o.s=0}busy=true}else{if(Math.abs(t-o.s)>.01||o.a<.99)busy=true;else{o.s=t;o.a=1}o.s+=(t-o.s)*Math.min(1,dt*6);o.a+=(1-o.a)*Math.min(1,dt*1.6)}});if(busy||dirty){paint();dirty=false}return busy};
+const draw=dt=>{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv0.width,cv0.height);c.drawImage(base,0,0);
+  const wide=w>820,r=wide?165:Math.min(150,w*.34),T=mouse||[w*(wide?.62:.52)+Math.sin(auto*.38)*w*(wide?.2:.12),h*.5+Math.sin(auto*.61)*h*.15],col=root.dataset.theme==='light'?3:2,cs=getComputedStyle(root);
+  if(!L||still)L=[...T];else{const k=Math.min(1,dt*(mouse?16:2.5));L[0]+=(T[0]-L[0])*k;L[1]+=(T[1]-L[1])*k}
+  c.setTransform(D,0,0,D,0,0);c.save();c.beginPath();c.arc(L[0],L[1],r,0,7);c.clip();c.fillStyle=cs.getPropertyValue('--bg2');c.fillRect(L[0]-r,L[1]-r,2*r,2*r);
+  c.globalAlpha=.32;c.setTransform(1,0,0,1,0,0);c.drawImage(base,0,0);c.setTransform(D,0,0,D,0,0);
+  const dot=(x,y,g,a)=>{if(!on[g]||Math.hypot(x-L[0],y-L[1])>r+3)return;c.globalAlpha=a*(solo<0||solo===g?1:.1);c.fillStyle=GENES[g][col];c.beginPath();c.arc(x,y,solo===g?2.9:2.3,0,7);c.fill()};
+  vessel.forEach(v=>v[2].forEach(q=>dot(v[0]+q[0],v[1]+q[1],7,1)));
+  cells.forEach(o=>{if(o.a<.05||Math.hypot(o.x-L[0],o.y-L[1])>r+80)return;o.d.forEach(q=>dot(o.x+q[0],o.y+q[1],q[2],o.a));for(let k=0;k<o.p.length*o.s;k++)dot(o.x+o.p[k][0],o.y+o.p[k][1],o.p[k][2],o.a)});
+  c.restore();c.beginPath();c.arc(L[0],L[1],r,0,7);c.lineWidth=2;c.strokeStyle=cs.getPropertyValue('--ink');c.stroke()};
+const loop=t=>{const dt=Math.min(.05,(t-prev)/1000||.016);prev=t;run=0;if(!cv0.clientWidth||!w)return;const b=step(dt);if(!mouse&&!still)auto+=dt;draw(dt);if((b||!still)&&!document.hidden&&vis)go()};
 const go=()=>{if(!run)run=requestAnimationFrame(loop)},kick=()=>{prev=performance.now();go()};
 const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()});io.observe(cv0);document.addEventListener('visibilitychange',kick);
+const pos=e=>{const r=cv0.getBoundingClientRect();mouse=[e.clientX-r.left,e.clientY-r.top];go()};cv0.onpointermove=cv0.onpointerdown=pos;cv0.onpointerleave=()=>{mouse=null;kick()};
 $('#age').oninput=e=>{age=e.target.value/100;cleared=false;kick()};
 $('#clear').onclick=()=>{cells.forEach(o=>{if(o.s>.3)o.gone=.5+R()*.9});cleared=true;kick()};
 const ro=new ResizeObserver(()=>{const r=cv0.getBoundingClientRect();if(r.width>2&&(Math.abs(r.width-w)>1||Math.abs(r.height-h)>1))build()});ro.observe(cv0);
-document.addEventListener('theme',kick);
+document.addEventListener('theme',()=>{dirty=true;kick()});
 }
 </script>
 <script>{const r=document.documentElement,b=document.getElementById('mode'),t=document.getElementById('mode-t'),set=v=>{r.dataset.theme=v;const n=v==='dark'?'Light':'Dark';t.textContent=n;b.setAttribute('aria-label','Switch to '+n.toLowerCase()+' version');document.dispatchEvent(new Event('theme'))};b.onclick=()=>{const v=r.dataset.theme==='light'?'dark':'light';set(v);try{localStorage.setItem('kv-mode',v)}catch(e){}};let v='dark';try{if(localStorage.getItem('kv-mode')==='light')v='light'}catch(e){}set(v)}</script>
