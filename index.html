@@ -1,170 +1,141 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr. Karla Valdivieso</title>
 <meta name="description" content="Dr. Karla Valdivieso — cellular senescence, spatial omics, aging and regeneration research.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;350;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#3D0F1F;
-    --ink:#F6ECDD;
-    --muted:#C9A4AC;
-    --accent:#D98BA0;
-    --accent-soft:rgba(217,139,160,0.14);
-    --line:rgba(246,236,221,0.14);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  .topbar{height:3px; background:var(--accent);}
-  body{
-    margin:0;
-    background:var(--paper);
-    background-image:radial-gradient(circle at 88% -10%, rgba(217,139,160,0.10), transparent 45%);
-    color:var(--ink);
-    font-family:'Inter',system-ui,sans-serif;
-    font-size:16px;
-    line-height:1.65;
-  }
+:root{color-scheme:dark}
+:root{--bg:#17191c;--bg2:#212428;--ink:#ecebe7;--mut:#a9adb1;--acc:#d7b7a3;--two:#9fb2bd;--line:#383c41;--disp:'Hanken Grotesk',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;--w:300}
+[data-theme=light]{color-scheme:light;--bg:#f4f4f2;--bg2:#e6e7e6;--ink:#1b1e22;--mut:#545b62;--acc:#96481f;--two:#365b70;--line:#cccfce;--w:350}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;transition:background .4s}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--two);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px){.wrap{padding:0 20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-  .wrap{max-width:1280px; margin:0 auto; padding:0 56px;}
-  @media (max-width:700px){ .wrap{padding:0 22px;} }
-  .muted{color:var(--muted);}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:0 24px;flex-wrap:wrap}
+.brand{font:var(--w) 19px/1 var(--disp);display:flex;align-items:center;gap:10px;padding:14px 0}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.tabs{display:flex;list-style:none;margin:0 -12px;padding:0;overflow-x:auto;scrollbar-width:none}
+.tab{background:none;border:0;cursor:pointer;color:var(--mut);font-size:15px;padding:0 12px;height:48px;position:relative;white-space:nowrap}
+.tab::after{content:'';position:absolute;inset:auto 12px 8px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.tab:hover,.tab.active{color:var(--ink)}.tab.active::after{transform:none}
+.panel{display:none}.panel.active{display:block}
 
-  nav{border-bottom:1px solid var(--line); padding:0; position:sticky; top:0; background:inherit; z-index:10; backdrop-filter:blur(6px);}
-  nav .wrap{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; padding:18px 48px;}
-  .brand{font-family:'Source Serif 4', serif; font-weight:600; font-size:17px; display:flex; align-items:center; gap:8px;}
-  .brand .dot{width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block;}
-  .tabs{display:flex; gap:2px; list-style:none; margin:0; padding:0; align-items:center; flex-wrap:wrap;}
-  .tab{
-    background:none; border:none; cursor:pointer; position:relative;
-    color:var(--muted); font-family:'IBM Plex Mono', monospace; font-size:11.5px; font-weight:500;
-    text-transform:uppercase; letter-spacing:.08em;
-    padding:9px 14px; transition:color .2s ease;
-  }
-  .tab::after{content:''; position:absolute; left:14px; right:14px; bottom:3px; height:1px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .2s ease;}
-  .tab:hover{color:var(--ink);}
-  .tab.active{color:var(--ink);}
-  .tab.active::after{transform:scaleX(1);}
+/* home */
+.stage{position:relative;overflow:hidden;background:var(--bg)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
+.who{position:relative;pointer-events:none}.who a{pointer-events:auto}
+h1{font:var(--w) clamp(40px,6.4vw,84px)/1 var(--disp);margin:0 0 20px;letter-spacing:-.02em;text-wrap:balance}
+.byline strong{font-weight:600;font-size:18px}.role{display:block;color:var(--mut);max-width:46ch}
+.byline a,.bio a{color:var(--acc);text-underline-offset:4px;text-decoration-thickness:1px}
+.kicker{color:var(--two);margin-top:18px;font-size:15px}
+.ctl{position:relative;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:14px;color:var(--ink);text-shadow:0 0 6px var(--bg),0 0 2px var(--bg)}
+.ctl p{margin:0;flex-basis:100%}.ctl small{font-size:13px;color:var(--mut)}
+.ctl>div{display:none;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.ctl .c-um{display:flex}
+.btn{background:var(--bg);border:1px solid var(--mut);min-height:44px;padding:0 16px;border-radius:3px;cursor:pointer;text-shadow:none}
+.btn:hover{border-color:var(--ink)}.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=range]{accent-color:var(--acc);width:min(340px,60vw);height:44px;cursor:pointer}
+.photo{display:block;object-fit:cover;object-position:52% 0;aspect-ratio:1;border-radius:50%}
+.bio p{margin:0 0 16px;text-align:justify;hyphens:auto}.bio{max-width:70ch;font-size:17px}
+.bio p:last-child{margin:0}
 
-  .panel{display:none; animation:fadeIn .35s ease;}
-  .panel.active{display:block;}
-  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+.stage .in{position:relative;z-index:1}
 
-  header.hero{padding:64px 0 48px; position:relative;}
-  .hero-grid{display:grid; grid-template-columns:200px 1fr; gap:48px; align-items:start;}
-  .hero-photo{width:200px; height:200px; border-radius:6px; object-fit:cover; object-position:top; filter:grayscale(12%); box-shadow:0 14px 30px -14px rgba(0,0,0,0.45);}
-  .kicker{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-bottom:18px; display:flex; align-items:center; gap:8px;}
-  .kicker svg{flex-shrink:0;}
-  h1.title{font-family:'Source Serif 4', serif; font-weight:500; font-size:clamp(30px, 3.6vw, 40px); line-height:1.25; margin:0 0 16px;}
-  .byline{font-size:15px;}
-  .byline .role{display:block; color:var(--muted); margin-top:4px; font-size:14.5px;}
-  .byline a{color:var(--accent); text-decoration:none;}
-  .bio{margin-top:20px; font-size:15.5px; max-width:680px;}
-  .bio p{margin:0 0 14px;}
-  .bio a{color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent);}
-  .bio p:first-of-type::first-letter{font-family:'Source Serif 4', serif; font-weight:600; font-size:42px; line-height:0.75; float:left; padding:5px 8px 0 0; color:var(--accent);}
-  .facts{display:flex; flex-wrap:wrap; margin-top:24px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:14px 0;}
-  .facts .fact{padding:0 22px; border-left:1px solid var(--line); font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted);}
-  .facts .fact:first-child{border-left:none; padding-left:0;}
-  .facts .fact strong{display:block; font-family:'Source Serif 4', serif; font-size:19px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--ink); margin-bottom:3px;}
-  @media (max-width:640px){ .hero-grid{grid-template-columns:1fr;} .hero-photo{width:140px; height:140px;} .facts .fact{padding:0 14px;} }
 
-  .panel-inner{padding:8px 0 40px; max-width:1000px;}
-  .panel h2{font-family:'Source Serif 4', serif; font-size:28px; font-weight:500; margin:0 0 6px;}
-  .panel .subhead{font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); display:block; padding-bottom:22px; margin-bottom:28px; border-bottom:1px solid var(--line);}
-  .panel h3{font-family:'Source Serif 4', serif; font-size:18px; font-weight:600; margin:28px 0 12px;}
-  .panel h3:first-of-type{margin-top:0;}
+#panel-home{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#panel-home.active{display:grid}
+.stage,.about{display:contents}
+.stage .in{display:contents}
+.photo{grid-area:1/1/3/2;place-self:center;width:min(480px,80%);margin:48px 0}
+.who{grid-area:1/2;padding:56px 48px 24px;max-width:680px}
+h1{font-size:clamp(40px,5vw,68px)}
+.bio{grid-area:2/2;padding:0 48px 48px;font-size:16px}
+.stage canvas{position:relative;inset:auto;grid-area:3/1/4/3;height:380px}
+.ctl{grid-area:4/1/5/3;padding:20px 48px 40px}
+@media(max-width:820px){
+ #panel-home.active{grid-template-columns:minmax(0,1fr)}
+ .photo,.who,.bio,.stage canvas,.ctl{grid-area:auto;padding-inline:20px}
+ .photo{padding:0;width:240px;margin:32px 20px 0;place-self:start;order:-3}.stage canvas{padding:0}
+ .who{padding-top:32px;order:-2}.bio{order:-1}.bio{padding-bottom:32px}
+ .bio p{text-align:left}
+}
 
-  .news-item{display:flex; gap:18px; padding:11px 0; border-top:1px solid var(--line); font-size:15px; align-items:baseline;}
-  .news-item:first-of-type{border-top:none;}
-  .news-date{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--muted); flex-shrink:0; width:64px;}
-  .news-item a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line);}
-  .news-item a:hover{border-color:var(--accent); color:var(--accent);}
-  .news-item span.plain{color:var(--ink);}
+/* inner pages */
+.panel-inner{padding:56px 0 72px}
+h2{font:var(--w) clamp(34px,4.6vw,56px)/1.05 var(--disp);margin:0 0 6px;letter-spacing:-.015em}
+.subhead{display:block;color:var(--mut);margin-bottom:28px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;align-items:center}
+.filters input{background:var(--bg2);border:1px solid var(--line);border-radius:3px;height:44px;padding:0 14px;font-size:16px;flex:1 1 200px;max-width:320px}
+.filters input::placeholder{color:var(--mut)}
+.count{color:var(--mut);font-size:14px;margin-left:6px}
+.news-item,.list-row{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line);font-size:17px;max-width:980px}
+.news-date,.yr{color:var(--acc);font:var(--w) 19px/1.4 var(--disp)}
+.news-item a{text-decoration-color:var(--mut);text-underline-offset:4px;text-decoration-thickness:1px}.news-item a:hover,.pub-title a:hover{color:var(--acc)}
+.news-item.rep .news-date,.list-row.rep .yr{visibility:hidden}
 
-  .pub{padding:22px 0; border-top:1px solid var(--line); display:grid; grid-template-columns:44px 1fr; gap:6px;}
-  .pub:first-of-type{border-top:none;}
-  .pub-num{font-family:'Source Serif 4', serif; font-size:26px; font-weight:500; color:var(--accent); opacity:.55; line-height:1.15;}
-  @media (max-width:640px){ .pub{grid-template-columns:1fr;} .pub-num{display:none;} }
-  .pub-title{font-weight:600; font-size:16px; margin-bottom:4px;}
-  .pub-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line);}
-  .pub-title a:hover{color:var(--accent); border-color:var(--accent);}
-  .pub-meta{font-size:13.5px; color:var(--muted);}
-  .pub-note{font-size:13px; font-style:italic; color:var(--muted); margin-top:6px;}
+.years{display:grid;grid-template-columns:repeat(6,1fr);background:var(--bg2);padding:24px 20px 14px;margin-bottom:12px}
+.years div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;color:var(--mut);font-size:14px}
+.years button{width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);background:none;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
+.years button::after{content:'';position:absolute;inset:13px;border-radius:50%;background:var(--two);opacity:.55}
+.years button.first{background:var(--acc)}.years button.first::after{background:var(--bg);opacity:.7}
+.years button:hover,.years button.on{transform:scale(1.14);box-shadow:0 0 0 3px var(--ink)}.years button.off{opacity:.18}
+.key{color:var(--mut);font-size:14px;margin:0 0 28px;min-height:3.2em}
+.pub{border-top:1px solid var(--line);padding:22px 0;transition:background .3s}
+.pub.flash{background:var(--bg2)}
+.pub-num{display:none}
+.pub-title{font:var(--w) 23px/1.3 var(--disp);max-width:36em}.pub-title a{text-decoration-color:var(--mut);text-decoration-thickness:1px;text-underline-offset:5px}
+.acts{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}.acts a{color:var(--acc);text-underline-offset:4px;text-decoration-thickness:1px;padding:10px 0}
+.pub-meta{color:var(--mut);margin-top:6px}.pub-meta strong{color:var(--ink)}
+.more{background:none;border:0;padding:0;height:44px;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.pub-note{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s,visibility .3s;visibility:hidden}.pub-note>span{overflow:hidden;max-width:72ch;font-size:17px}
+.pub.open .pub-note{grid-template-rows:1fr;visibility:visible}
 
-  .role-block{margin-bottom:18px; padding:14px 0 14px 20px; border-top:1px solid var(--line); position:relative;}
-  .role-block:first-of-type{border-top:none; padding-top:0;}
-  .role-block::before{content:''; position:absolute; left:0; top:21px; width:6px; height:6px; border-radius:50%; background:var(--accent);}
-  .role-block:first-of-type::before{top:7px;}
-  .role-block .when{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted);}
-  .role-block .what{font-weight:600; font-size:15px; margin:3px 0 2px;}
-  .role-block .where{font-size:14px; color:var(--muted);}
-
-  .list-row{display:grid; grid-template-columns:70px 1fr; gap:16px; padding:10px 0; border-top:1px solid var(--line); font-size:14.5px;}
-  .list-row:first-of-type{border-top:none;}
-  .list-row .yr{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--muted); padding-top:1px;}
-  .list-row .award{font-weight:400;}
-
-  ul.plain{margin:0; padding-left:18px; font-size:14.5px;}
-  ul.plain li{margin-bottom:6px;}
-
-  .contact-links{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:6px;}
-  .contact-links a{color:var(--ink); text-decoration:none; font-size:14.5px; border-bottom:1px solid var(--line); padding-bottom:1px;}
-  .contact-links a:hover{border-color:var(--accent); color:var(--accent);}
-
-  footer{padding:26px 0 40px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); margin-top:20px;}
-  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-family:'IBM Plex Mono', monospace; letter-spacing:.02em;}
-</style>
-</head>
-<body>
-
-<div class="topbar"></div>
-<nav>
-  <div class="wrap">
-    <div class="brand"><span class="dot"></span>Dr. Karla Valdivieso</div>
-    <ul class="tabs" id="tabs">
-      <li><button class="tab active" data-tab="home">Home</button></li>
-      <li><button class="tab" data-tab="news">News</button></li>
-      <li><button class="tab" data-tab="publications">Publications</button></li>
-      <li><button class="tab" data-tab="cv">CV</button></li>
-      <li><button class="tab" data-tab="awards">Awards</button></li>
-      <li><button class="tab" data-tab="contact">Contact</button></li>
-    </ul>
-  </div>
-</nav>
-
-<div class="wrap">
-
-<!-- HOME -->
+.map{background:var(--bg2);margin-bottom:12px;position:relative}
+.map svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.land{stroke:var(--mut);opacity:.38;stroke-linecap:round;fill:none}
+.route{fill:none;stroke:var(--acc);vector-effect:non-scaling-stroke;stroke-width:1.6}
+.pt{fill:var(--two);cursor:pointer}.pt.home{fill:var(--acc)}.pt.on{fill:var(--ink)}
+.readout{min-height:4.8em;margin:0 0 36px;max-width:80ch}.readout b{font:var(--w) 24px/1.3 var(--disp);display:block}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;list-style:none;padding:18px 0;font:var(--w) 25px/1.2 var(--disp);display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::after{content:'+';color:var(--acc);font-family:var(--body);font-weight:300}details[open] summary::after{content:'\2212'}
+summary:hover{color:var(--acc)}.dbody{padding-bottom:26px}
+.role-block{display:grid;grid-template-columns:230px 1fr;gap:0 24px;padding:12px 0}.role-block .when{grid-row:1/3;color:var(--mut)}.what{font-weight:600;font-size:17px}.where{color:var(--mut)}
+@media(max-width:640px){.role-block{grid-template-columns:1fr}.role-block .when{grid-row:auto}.years{padding-inline:4px}.pub-title{font-size:20px}.news-item,.list-row{grid-template-columns:52px 1fr;gap:14px}}
+ul.plain{margin:0;padding:0;list-style:none;max-width:86ch}ul.plain li{padding:9px 0}ul.plain li strong{color:var(--acc);font-weight:500}
+.mail{font:var(--w) clamp(23px,5vw,60px)/1.1 var(--disp);letter-spacing:-.02em;margin:24px 0 20px;overflow-wrap:anywhere}.mail a{text-decoration:none}.mail a:hover{color:var(--acc)}
+.contact-links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-size:18px}.contact-links a{text-underline-offset:5px;text-decoration-color:var(--acc);padding:8px 0}.muted{color:var(--mut)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:24px 0 24px}
+.side{display:flex;align-items:center;gap:0 12px;flex-wrap:wrap}
+.ctl{margin-bottom:8px}
+.mode{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:none;cursor:pointer;font-size:14px;margin:6px 0}
+.mode:hover{border-color:var(--ink)}.mode svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+@media(max-width:700px){nav .wrap{position:relative}.mode{position:absolute;right:20px;top:0;height:40px;margin:3px 0}}
+</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('kv-mode')==='light'?'light':'dark'}catch(e){}</script></head><body>
+<nav><div class="wrap"><div class="brand"><span class="dot"></span>Dr. Karla Valdivieso</div><ul class="tabs"><li><button class="tab" data-tab="home">Home</button></li><li><button class="tab" data-tab="news">News</button></li><li><button class="tab" data-tab="publications">Publications</button></li><li><button class="tab" data-tab="cv">CV</button></li><li><button class="tab" data-tab="awards">Awards</button></li><li><button class="tab" data-tab="contact">Contact</button></li></ul><button class="mode" id="mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"/></svg><span id="mode-t">Light</span></button></div></nav>
 <div class="panel active" id="panel-home">
-  <header class="hero">
-    <div class="kicker">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
-      Cellular Senescence · Spatial Omics · Aging · Regeneration
-    </div>
-    <div class="hero-grid">
-      <img class="hero-photo" src="assets/karla.png" alt="Portrait of Dr. Karla Valdivieso">
-      <div>
-        <h1 class="title">Dr. Karla Valdivieso</h1>
-        <div class="byline">
+<div class="stage"><canvas id="tissue" aria-label="Interactive illustration of brain tissue"></canvas>
+<div class="in wrap"><div class="who"><h1>Dr. Karla Valdivieso</h1><div class="byline">
           <strong>Postdoctoral Researcher</strong>
           <span class="role">University Hospital Bonn (UKB) / German Center for Neurodegenerative Diseases (DZNE)</span>
           <span class="role"><a href="mailto:karla.valdivieso@dzne.de">karla.valdivieso@dzne.de</a></span>
         </div>
-        <div class="bio">
+        <div class="kicker">Cellular Senescence · Spatial Omics · Aging · Regeneration</div></div>
+<div class="ctl"><p>Move the slider to age the tissue, then clear the senescent cells, shown in copper. <small>Illustration, not experimental data.</small></p><div class="c-um"><label for="age">Young</label><input type="range" id="age" min="0" max="100" value="35" aria-label="Age of the tissue"><span>Old</span><button class="btn" id="clear">Clear senescent cells</button></div></div></div></div>
+<div class="about wrap"><img class="photo" src="assets/karla.png" alt="Portrait of Dr. Karla Valdivieso"><div class="bio">
           <p>My research focuses on spatial omics approaches, cellular senescence, and the mechanisms of aging, with particular emphasis on tissue regeneration and age-associated dysfunction. I am currently a Postdoctoral Researcher with <a href="https://scholar.google.com/citations?hl=en&user=HLKNMEMAAAAJ" target="_blank" rel="noopener">Prof. Özgün Gökçe</a>, investigating brain aging and neurodegeneration using spatially resolved molecular and cellular approaches. I previously worked with <a href="https://scholar.google.co.uk/citations?user=xEhXNokAAAAJ&hl=en" target="_blank" rel="noopener">Prof. Diana Jurk</a> at the Mayo Clinic, studying the role of senescence in aging and age-related disease.</p>
           <p>I received my Ph.D. in Life Sciences in 2024 at the University of Natural Resources and Life Sciences (BOKU Vienna, Austria) with a dissertation on the relationship between senescent cells and wound healing (supervisor: <a href="https://scholar.google.com/citations?user=EUq8ry4AAAAJ&hl=en" target="_blank" rel="noopener">Dr. Mikołaj Ogrodnik</a>, Ludwig Boltzmann Research Group on Senescence and Healing of Wounds).</p>
-        </div>
-      </div>
-    </div>
-  </header>
+        </div></div>
 </div>
-
-<!-- NEWS -->
-<div class="panel" id="panel-news">
+<div class="wrap"><div class="panel" id="panel-news">
   <div class="panel-inner">
     <h2>News</h2>
     <span class="subhead">Recent updates</span>
@@ -175,7 +146,7 @@
     <div class="news-item"><div class="news-date">2026</div><div><a href="https://doi.org/10.1111/acel.70693" target="_blank" rel="noopener">First-author publication in Aging Cell: "Timing-Dependent Clearance of p16-Positive Cells Mitigates Radiation-Induced Accelerated Aging"</a></div></div>
     <div class="news-item"><div class="news-date">2026</div><div><span class="plain">Busy September ahead — attending the Young ICSA Symposium and the International SENESCEL Conference in Salamanca, Spain, then heading to the Cold Spring Harbor Laboratory Meeting: Mechanisms of Aging in NY, USA</span></div></div>
     <div class="news-item"><div class="news-date">2026</div><div><span class="plain">Awarded the SENESCENCE2030 COST Action YRIC Grant</span></div></div>
-    <div class="news-item"><div class="news-date">2026</div><div><a href="https://www.nature.com/articles/s41556-026-01948-2" target="_blank" rel="noopener">First-author publication in Nature Cell Biology: "Transcription-independent induction of rapid-onset senescence is integral to healing"</a></div></div>
+    <div class="news-item"><div class="news-date">2026</div><div><a href="https://doi.org/10.1038/s41556-026-01948-2" target="_blank" rel="noopener">First-author publication in Nature Cell Biology: "Transcription-independent induction of rapid-onset senescence is integral to healing"</a></div></div>
     <div class="news-item"><div class="news-date">2026</div><div><span class="plain">Joined University Hospital Bonn (UKB) and the German Center for Neurodegenerative Diseases (DZNE) as a Postdoctoral Researcher, working on brain aging and spatially resolved approaches to neurodegeneration</span></div></div>
     <div class="news-item"><div class="news-date">2026</div><div><a href="https://www.forbes.com.ec/liderazgo/la-biologa-under-30-lleva-su-talento-alemania-austria-eeuu-n85114" target="_blank" rel="noopener">Featured in an interview with Forbes Ecuador</a></div></div>
     <div class="news-item"><div class="news-date">2025</div><div><span class="plain">Awarded the Montagna Symposium Directors' Award, Gleneden Beach, OR, USA</span></div></div>
@@ -184,8 +155,6 @@
     <div class="news-item"><div class="news-date">2025</div><div><span class="plain">Joined the Mayo Clinic as a Postdoctoral Research Fellow</span></div></div>
   </div>
 </div>
-
-<!-- PUBLICATIONS -->
 <div class="panel" id="panel-publications">
   <div class="panel-inner">
     <h2>Publications</h2>
@@ -195,7 +164,7 @@
       <div class="pub-num">01</div>
       <div class="pub-body">
         <div class="pub-title"><a href="https://doi.org/10.1186/s12915-026-02737-x" target="_blank" rel="noopener">Foxn1 regulates epidermal structure, redox balance, and age related changes</a></div>
-        <div class="pub-meta">Machcinska-Zielinska, S., Kopcewicz, M., Wisniewska, J., <strong>Valdivieso, K.</strong>, et al. (2026). <em>BMC Biology.</em></div>
+        <div class="pub-meta">Machcinska-Zielinska, S., Kopcewicz, M., Wisniewska, J., <strong>Valdivieso, K.</strong>, et al. (2026). <em>BMC Biology.</em> 24, 216.</div>
         <div class="pub-note">Identifies the transcription factor Foxn1 as a regulator of epidermal architecture, collagen composition, and redox homeostasis in mouse skin across the lifespan, with age-dependent effects on the hypoxia response and p21 expression.</div>
       </div>
     </div>
@@ -212,8 +181,8 @@
     <div class="pub">
       <div class="pub-num">03</div>
       <div class="pub-body">
-        <div class="pub-title"><a href="https://www.nature.com/articles/s41556-026-01948-2" target="_blank" rel="noopener">Transcription-independent induction of rapid-onset senescence is integral to healing</a></div>
-        <div class="pub-meta"><strong>Valdivieso, K.</strong>, Rozmaric, T., Victorelli, S., et al. (2026). <em>Nature Cell Biology.</em></div>
+        <div class="pub-title"><a href="https://doi.org/10.1038/s41556-026-01948-2" target="_blank" rel="noopener">Transcription-independent induction of rapid-onset senescence is integral to healing</a></div>
+        <div class="pub-meta"><strong>Valdivieso, K.</strong>, Rozmaric, T., Victorelli, S., et al. (2026). <em>Nature Cell Biology.</em> 28, 1281–1299.</div>
         <div class="pub-note">First demonstration that rapid-onset senescence operates independently of de novo transcription during wound repair, redefining the mechanistic basis of beneficial senescence.</div>
       </div>
     </div>
@@ -221,7 +190,7 @@
     <div class="pub">
       <div class="pub-num">04</div>
       <div class="pub-body">
-        <div class="pub-title"><a href="https://link.springer.com/article/10.1038/s44321-026-00400-0" target="_blank" rel="noopener">Tomatidine is a senotherapeutic compound that improves cognitive function and reduces cellular senescence in aged mice</a></div>
+        <div class="pub-title"><a href="https://doi.org/10.1038/s44321-026-00400-0" target="_blank" rel="noopener">Tomatidine is a senotherapeutic compound that improves cognitive function and reduces cellular senescence in aged mice</a></div>
         <div class="pub-meta">Costa, D.G., ..., <strong>Valdivieso, K.</strong>, et al. (2026). <em>EMBO Molecular Medicine.</em> 18, 1530–1550.</div>
         <div class="pub-note">Identifies tomatidine as a novel senolytic with translational potential for cognitive aging.</div>
       </div>
@@ -239,7 +208,7 @@
     <div class="pub">
       <div class="pub-num">06</div>
       <div class="pub-body">
-        <div class="pub-title"><a href="https://www.jidonline.org/article/S0022-202X(25)00560-3/abstract" target="_blank" rel="noopener">Platform for drug testing and studying rapid-onset signaling and induction of cellular phenotypes ex vivo</a></div>
+        <div class="pub-title"><a href="https://doi.org/10.1016/j.jid.2025.05.033" target="_blank" rel="noopener">Platform for drug testing and studying rapid-onset signaling and induction of cellular phenotypes ex vivo</a></div>
         <div class="pub-meta"><strong>Valdivieso, K.</strong>, Dworak, H., Schädl, B., et al. (2025). <em>Journal of Investigative Dermatology.</em> 145, 3237–3240.</div>
         <div class="pub-note">Describes a reproducible ex vivo skin platform enabling rapid screening of senescence-inducing compounds; directly applicable to drug discovery pipelines in dermatology and aging research.</div>
       </div>
@@ -248,7 +217,7 @@
     <div class="pub">
       <div class="pub-num">07</div>
       <div class="pub-body">
-        <div class="pub-title"><a href="https://www.cell.com/developmental-cell/fulltext/S1534-5807(23)00154-5" target="_blank" rel="noopener">The p-rpS6-zone delineates wounding responses and the healing process</a></div>
+        <div class="pub-title"><a href="https://doi.org/10.1016/j.devcel.2023.04.001" target="_blank" rel="noopener">The p-rpS6-zone delineates wounding responses and the healing process</a></div>
         <div class="pub-meta">Ring, N.A.R., Dworak, H., ..., <strong>Valdivieso, K.</strong>, et al. (2023). <em>Developmental Cell.</em> 58, 981–992.</div>
         <div class="pub-note">Discovery of a spatially distinct rpS6-phosphorylation zone governing wound response patterning.</div>
       </div>
@@ -257,7 +226,7 @@
     <div class="pub">
       <div class="pub-num">08</div>
       <div class="pub-body">
-        <div class="pub-title"><a href="https://www.cell.com/developmental-cell/fulltext/S1534-5807(22)00245-3" target="_blank" rel="noopener">The role of senescence in cellular plasticity: Lessons from regeneration and development and implications for age-related diseases</a></div>
+        <div class="pub-title"><a href="https://doi.org/10.1016/j.devcel.2022.04.005" target="_blank" rel="noopener">The role of senescence in cellular plasticity: Lessons from regeneration and development and implications for age-related diseases</a></div>
         <div class="pub-meta"><strong>Valdivieso, K.</strong>, Ring, N.A.R., Grillari, J., Redl, H., Ogrodnik, M. (2022). <em>Developmental Cell.</em> 57, 1083–1101.</div>
         <div class="pub-note">Insights on senescence and plasticity in regeneration and development. BOKU Best Paper Award 2023.</div>
       </div>
@@ -273,8 +242,6 @@
     </div>
   </div>
 </div>
-
-<!-- CV -->
 <div class="panel" id="panel-cv">
   <div class="panel-inner">
     <h2>Curriculum Vitae</h2>
@@ -351,8 +318,6 @@
     <p style="font-size:14.5px;">2026 — Featured in Forbes Ecuador as an Under-30 researcher (<a href="https://www.forbes.com.ec/liderazgo/la-biologa-under-30-lleva-su-talento-alemania-austria-eeuu-n85114" target="_blank" rel="noopener" style="color:var(--accent);">read the feature</a>)</p>
   </div>
 </div>
-
-<!-- AWARDS -->
 <div class="panel" id="panel-awards">
   <div class="panel-inner">
     <h2>Prizes, Awards &amp; Scholarships</h2>
@@ -376,43 +341,149 @@
     <div class="list-row"><div class="yr">2013</div><div class="award">Merit Scholarship ($40,000), International University of Ecuador, Quito, Ecuador</div></div>
   </div>
 </div>
-
-<!-- CONTACT -->
 <div class="panel" id="panel-contact">
   <div class="panel-inner">
     <h2>Contact</h2>
     <span class="subhead">Get in touch</span>
     <p class="muted" style="max-width:520px; margin-top:0;">University Hospital Bonn (UKB) / German Center for Neurodegenerative Diseases (DZNE), Bonn, Germany</p>
-    <div class="contact-links">
-      <a href="mailto:karla.valdivieso@dzne.de">Email</a>
+    <p class="mail"><a href="mailto:karla.valdivieso@dzne.de">karla.valdivieso@dzne.de</a></p><button class="btn" id="copy">Copy email address</button><div class="contact-links">
       <a href="https://scholar.google.com/citations?user=lY8iAS4AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
       <a href="https://www.linkedin.com/in/karla-valdivieso-5b89b1195/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://orcid.org/0000-0002-8058-5453" target="_blank" rel="noopener">ORCID</a>
     </div>
   </div>
 </div>
-
 </div>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Karla Valdivieso</span>
-  </div>
-</footer>
-
+<footer><div class="wrap">© 2026 Karla Valdivieso</div></footer>
 <script>
-  const tabs = document.querySelectorAll('.tab');
-  const panels = document.querySelectorAll('.panel');
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      panels.forEach(p => p.classList.remove('active'));
-      tab.classList.add('active');
-      document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
-      window.scrollTo({top:0, behavior:'smooth'});
-    });
-  });
-</script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-</body>
-</html>
+/* ---------- pages ---------- */
+const tabs=$$('.tab');
+const show=(n,top)=>{const t=tabs.find(t=>t.dataset.tab===n)||tabs[0];
+  tabs.forEach(x=>{x.classList.toggle('active',x===t);x.setAttribute('aria-current',x===t?'page':'false')});
+  $$('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+t.dataset.tab));if(top)scrollTo(0,0)};
+tabs.forEach(t=>t.onclick=()=>{try{history.replaceState(null,'','#'+t.dataset.tab)}catch(e){}show(t.dataset.tab,true)});
+addEventListener('hashchange',()=>show(location.hash.slice(1),true));show(location.hash.slice(1));
+
+/* ---------- filters ---------- */
+const filterBar=(host,rows,opts,after)=>{let cur='all',q='';const bar=document.createElement('div');bar.className='filters';
+  bar.innerHTML=opts.map(([k,l],i)=>`<button class="btn" data-k="${k}" aria-pressed="${!i}">${l}</button>`).join('')+(after?'<input id="pubq" type="search" placeholder="Search title or author" aria-label="Search publications">':'')+'<span class="count" role="status"></span>';
+  host.before(bar);
+  const go=()=>{let n=0,last='';rows.forEach(r=>{const ok=(cur==='all'||r.dataset.k.split(' ').includes(cur))&&(!q||r.textContent.toLowerCase().includes(q));r.hidden=!ok;
+      if(ok){n++;const y=$('.news-date,.yr',r);if(y){r.classList.toggle('rep',y.textContent===last);last=y.textContent}}});
+    $('.count',bar).textContent=n?`${n} of ${rows.length}`:'Nothing matches. Try another word or choose All.';after&&after()};
+  $$('button',bar).forEach(b=>b.onclick=()=>{cur=b.dataset.k;$$('button',bar).forEach(x=>x.setAttribute('aria-pressed',x===b));go()});
+  const i=$('input',bar);if(i)i.oninput=()=>{q=i.value.trim().toLowerCase();go()};go()};
+
+const news=$$('.news-item'),nk='award talk talk pub talk award pub job press award award award job'.split(' ');news.forEach((n,i)=>n.dataset.k=nk[i]||'');
+filterBar(news[0],news,[['all','All'],['pub','Publications'],['award','Awards'],['talk','Talks and meetings'],['job','Positions']]);
+const aw=$$('.list-row');aw.forEach(r=>{const t=r.textContent;r.dataset.k=/Travel/.test(t)?'travel':/Best|Directors/.test(t)?'prize':'grant'});
+filterBar(aw[0],aw,[['all','All'],['prize','Prizes'],['travel','Travel awards'],['grant','Grants and scholarships']]);
+
+/* ---------- publications ---------- */
+const pubs=$$('.pub'),topic=['skin','aging','skin','aging','aging','skin','skin','skin','skin'];
+pubs.forEach((p,i)=>{const m=$('.pub-meta',p),first=/^Valdivieso/.test(m.textContent.trim()),note=$('.pub-note',p);p.id='pub-'+(i+1);
+  p.y=+m.textContent.match(/\((20\d\d)\)/)[1];p.first=first;p.dataset.k=(topic[i]||'')+(first?' first':'');
+  const s=document.createElement('span');s.textContent=note.textContent;note.replaceChildren(s);
+  const b=document.createElement('button');b.className='more';b.onclick=()=>open(p,!p.classList.contains('open'));const d=document.createElement('div'),l=$('.pub-title a',p),o=document.createElement('a');d.className='acts';o.href=l.href;o.target='_blank';o.rel='noopener';o.textContent='Open publication';o.setAttribute('aria-label','Open publication: '+l.textContent);d.append(o,b);note.before(d);p.btn=b});
+const open=(p,o)=>{p.classList.toggle('open',o);p.btn.textContent=o?'Hide summary':'Read summary';p.btn.setAttribute('aria-expanded',o)};
+pubs.forEach((p,i)=>open(p,i===1));
+const yrs=document.createElement('div');yrs.className='years';const key=document.createElement('p');key.className='key';
+const hint='Each cell is one publication. Filled cells are first-author publications. Select a cell to open its summary.';key.textContent=hint;
+for(let y=2021;y<=2026;y++){const c=document.createElement('div');pubs.filter(p=>p.y===y).forEach(p=>{const b=document.createElement('button'),t=$('.pub-title',p).textContent;b.className=p.first?'first':'';b.setAttribute('aria-label',t);p.dot=b;
+    b.onmouseenter=b.onfocus=()=>key.textContent=t+' ('+y+')';b.onmouseleave=b.onblur=()=>key.textContent=hint;
+    b.onclick=()=>{pubs.forEach(x=>x.dot.classList.toggle('on',x===p));open(p,true);p.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});p.classList.add('flash');setTimeout(()=>p.classList.remove('flash'),1500)};c.append(b)});
+  c.append(String(y));yrs.append(c)}
+pubs[0].before(yrs,key);
+filterBar(yrs,pubs,[['all','All'],['first','First author'],['skin','Skin and regeneration'],['aging','Aging']],()=>pubs.forEach(p=>{p.dot.classList.toggle('off',p.hidden);p.dot.disabled=p.hidden}));
+
+/* ---------- CV: sections and map ---------- */
+const cv=$('#panel-cv .panel-inner');
+$$('h3',cv).forEach((h,i)=>{const d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('div');b.className='dbody';s.textContent=h.textContent;d.open=i<3;let n=h.nextElementSibling;h.before(d);d.append(s,b);while(n&&n.tagName!=='H3'){const x=n.nextElementSibling;b.append(n);n=x}h.remove()});
+const all=document.createElement('button');all.className='btn';const lab=()=>all.textContent=$$('details',cv).every(d=>d.open)?'Close all sections':'Open all sections';
+all.onclick=()=>{const o=!$$('details',cv).every(d=>d.open);$$('details',cv).forEach(d=>d.open=o)};$$('details',cv).forEach(d=>d.ontoggle=lab);lab();
+const P=[['Quito, Ecuador',-.18,-78.47,'BSc in Biology, International University of Ecuador (2018)',1],
+['Salamanca, Spain',40.97,-5.66,'MSc in Cellular and Molecular Biology, University of Salamanca (2020). Young ICSA Symposium and SENESCEL Conference (2026)',1],
+['Vienna, Austria',48.2,16.37,'PhD in Life Sciences, BOKU, and Ludwig Boltzmann research (2021 to 2024)',1],
+['Rochester, MN, USA',44.02,-92.47,'Postdoctoral Research Fellow, Mayo Clinic (2025 to January 2026)',1],
+['Bonn, Germany',50.73,7.1,'Postdoctoral Researcher, DZNE and University Hospital Bonn (since February 2026)',1],
+['Ashburn, VA, USA',39.07,-77.47,'Visiting Researcher, HHMI Janelia Research Campus (2022)'],
+['Berlin, Germany',52.52,13.4,'EACR Conference: Chromosomes in Crisis (2026)'],['Vichy, France',46.13,3.42,'Skin Physiology International Meeting (2026)'],
+['Cold Spring Harbor, NY, USA',40.87,-73.46,'Mechanisms of Aging (2026)'],['Gleneden Beach, OR, USA',44.88,-124.03,'Montagna Symposium (2025)'],
+['Matrei am Brenner, Austria',47.13,11.45,'FEBS Advanced Course: Immunology, Metabolism and Ageing (2025)'],['Singapore',1.35,103.8,'FEBS-IUBMB-ENABLE Conference (2024)'],
+['Puerto Varas, Chile',-41.32,-72.98,'ICSA Conference (2024)'],['Uppsala, Sweden',59.86,17.64,'ESDR (2024)'],['Krems, Austria',48.41,15.6,'Austrian Cluster for Tissue Regeneration Meeting (2024)'],
+['Tokyo, Japan',35.68,139.7,'ISID Meeting (2023)'],['Graz, Austria',47.07,15.44,'International Symposium Aging Across Organelles (2023)'],['Krakow, Poland',50.06,19.94,'TERMIS-EU (2022)'],
+['Innsbruck, Austria',47.27,11.4,'FEBS Workshop: Aging and Regeneration (2022)'],['Leiden, The Netherlands',52.16,4.49,'EuroScience Open Forum (2022)'],['Coimbra, Portugal',40.2,-8.43,'MIA Aging Spring School and Symposium (2022)'],['Barcelona, Spain',41.39,2.17,'Aging & Rejuvenation Conference (2021)']];
+const X=o=>(o+168)/2.6*10,Y=a=>(74-a)/2.6*10;let land='';
+'00007004001fff80000002003ff0000000.00006f89f80fff800000061fffffefe000.7ffffe06ce07fe0000ff006bfffffffffc.5fffffff068fe08003fd7ffffffffffffc.1ffffffcc707800007bffffffffffffffc.3ffffff81c0380001f7ffffffffffff8e0.040ffff81f800001173ffffffffffe0300.1003ffff1fc000010e7ffffffffffc0600.0001ffffdff000039ffffffffffffe0600.0000ffffffc000013ffffffffffffe0000.00007ffffd380001fffffffffffffe0000.00007fffffc000007ffbe3fffffffc0000.00007ffffc000003c6f067fffffff10000.00007ffff8000003894ff7fffffee10000.00003ffff0000003824ff3ffffff220000.00001ffff0000001f801fffffffe2e0000.00000fffc0000003fe41ffffffff100000.000003fec0000007ffffffffffff000000.000005f04000000ffffdf7fffffe000000.000002f00000001ffffffa1ffffe000000.000000f02000001ffffeff0ffff8000000.040000720400001ffffe7e07c7d0000000.0000001e0000001fffff3c0785c1000000.000000038000001fffffb00301e0000000.000000008400001fffffc8030060000000.000000002fc0000ffffff8000142400000.000000001fe00007fffff0000000000000.000000001ff8000007ffe0000284000000.000000001ffc000007ffc000019e200000.000000003fff000007ff8000009d180000.000000003fffc00007ff00000040078000.000000003ffff00003ff0000002003c000.000000001ffff00003ff00000000002000.000000001fffe00003ff80000000000000.000000000fffc00003ff80000000580000.0000000007ffc00003ff30000000ff8000.0000000003ffc00003fe30000000ffc000.0000000003ff800001fe30000007ffe000.0000000003fe000001fc20000007fff000.0000000003fc000001fc00000007fff000.0000000003fc000000f800000007fff000.0000000003f8000000f00000000387f000.0000000007e0000000000000000003e000.0000000007e0000000000000000001c00c.0000000007800000000000000000000008.0000000007000000000000000000004010.000000000e000000000000000000000060.000000000f000000000000000000000000.000000000e000000000000000000000000.0000000006000000000000000000000000'.split('.').forEach((r,j)=>[...r].forEach((h,i)=>{const v=parseInt(h,16);for(let b=0;b<4;b++)if(v>>(3-b)&1)land+=`M${(i*4+b)*10} ${j*10}h0`}));
+let fine='';'0e0000000000bfffc3fffffffff.000000000003fffe0ffffffffff.00000000001ffffc0ffffffffff.00000000001ffff80ffffffffff.00000000001ffff80ffffffffff.000000000017fffe43e1fffffff.00000000001fffff0003fffffff.00000000000feffe01fffffffff.0000001c000f0ff805fffffffff.00000038000007f100fffffffff.0000003f0000e3f00efffffffff.0000005c0001f1f81ffffffffff.0000007f0000cd801ffffffffff.000003df8000f4000ffffffffff.000003e7c000410f7ffffffffff.00000f83e0007f7ffffffffffff.000007c7e01ffffffffffffffff.00000f87fc3ffffffffffffffff.00001e1ff87ffffffffffffffff.00000003f9fffffffffffffffff.0000000c07fffffffffffffffff.0000000007fffffffffffffffff.00000000fffffffffffffffffff.0000000e7ffffffffffffffffff.0000000ffffffffffffffffffff.00000001fffffffffffffffffff.00000000ffffffffffffffe3fff.000000007fffffffffffc183fff.000000007ffffcffffff87a7fff.000000007ffffc3ffffe010fffe.000000007fff3c3ffffe0001fff.000003f4ffbc1f07fffe0000fff.000007ffff004f03fffc00003ff.000007ffff00c7c0fffc00001ff.000007fffe0003e07ffc0fe01ff.000003fff000c07c7f18fffffff.000007ffe000c0387d1ffffffff.000007ffc100c0187c1ffffffff.00000fffe00000081e0ffffffff.000007ffc00000102b1ffffffff'.split('.').forEach((r,j)=>[...r].forEach((h,i)=>{const v=parseInt(h,16);for(let b=0;b<4;b++)if(v>>(3-b)&1)fine+=`M${X(-22.4+(i*4+b)*.65).toFixed(1)} ${Y(63.6-j*.65).toFixed(1)}h0`}));
+const homes=P.filter(p=>p[4]),route=homes.slice(1).map((b,i)=>{const a=homes[i],x=X(a[2]),y=Y(a[1]),u=X(b[2]),v=Y(b[1]);return`M${x} ${y}Q${(x+u)/2} ${Math.min(y,v)-Math.abs(x-u)*.22} ${u} ${v}`}).join('');
+const m=document.createElement('div');m.innerHTML=`<div class="filters" id="where"><button class="btn" data-v="w" aria-pressed="true">World</button><button class="btn" data-v="e" aria-pressed="false">Europe</button></div>
+<div class="map"><svg viewBox="0 0 1330 500" role="img" aria-label="Map of the cities where Karla Valdivieso has worked, studied and attended meetings"><path class="land" d="${land}"/><path class="land fine" d="${fine}"/><path class="route" d="${route}"/>${P.map((p,i)=>`<circle class="pt${p[4]?' home':''}" data-i="${i}" cx="${X(p[2])}" cy="${Y(p[1])}"/>`).join('')}</svg></div><p class="readout" role="status"></p>`;
+$('.subhead',cv).after(m);$('details',cv).before(all);all.style.marginBottom='20px';
+const svg=$('svg',m),W=[0,0,1330,500],EU=[562,41,250,94];let box=[...W],raf;
+const size=()=>{const k=box[2]/(svg.clientWidth||1100);const z=box[2]<600,s=(svg.clientWidth||1100)<600?.6:1;$('.land',m).style.display=z?'none':'';$('.fine',m).style.display=z?'':'none';$('.land',m).style.strokeWidth=4;$('.fine',m).style.strokeWidth=1.1;$$('.pt',m).forEach(c=>c.setAttribute('r',(c.classList.contains('home')?7:4.5)*k*s));svg.setAttribute('viewBox',box.join(' '))};
+const zoom=v=>{const to=v==='e'?EU:W,from=[...box],t0=performance.now();$$('#where button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));cancelAnimationFrame(raf);
+  const f=t=>{let k=still?1:Math.min(1,(t-t0)/700);const e=1-(1-k)**3;box=from.map((a,i)=>a+(to[i]-a)*e);size();if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+$$('#where button').forEach(b=>b.onclick=()=>zoom(b.dataset.v));
+const pick=i=>{$$('.pt',m).forEach(c=>c.classList.toggle('on',+c.dataset.i===i));const r=$('.readout',m),b=document.createElement('b');b.textContent=P[i][0];r.replaceChildren(b,P[i][3])};
+const near=e=>{const r=svg.getBoundingClientRect(),k=box[2]/r.width,x=box[0]+(e.clientX-r.left)*k,y=box[1]+(e.clientY-r.top)*k;let b=-1,d=(26*k)**2;P.forEach((p,i)=>{const q=(X(p[2])-x)**2+(Y(p[1])-y)**2;if(q<d){d=q;b=i}});if(b>=0)pick(b)};
+svg.onpointermove=near;svg.onpointerdown=near;pick(4);const ro2=new ResizeObserver(size);ro2.observe(svg);
+
+/* ---------- contact ---------- */
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText('karla.valdivieso@dzne.de');e.target.textContent='Email address copied'}catch(x){e.target.textContent='Select the address above to copy it'}setTimeout(()=>e.target.textContent='Copy email address',2200)};
+
+/* ---------- brain tissue on the home page ---------- */
+const cv0=$('#tissue'),c=cv0.getContext('2d'),base=document.createElement('canvas'),R=Math.random;
+/* neurons, astrocytes, microglia, T cells, faint nuclei, vessel, senescent cells */
+const C={dark:['#ecebe7','#7f97a5','#a99cc0','#c9d6a8','#30353b','#22262a','#ef9a68'],light:['#2b3036','#5f8296','#8a76ab','#6f8040','#dadddc','#e9ebea','#cf5a22']};
+let w=0,h=0,D=1,cells=[],links=[],nuclei=[],vessel=[],age=.35,run=0,prev=0,cleared=false,vis=true;
+const twig=(P,x,y,a,len,lv,o)=>{const n=4;let px=x,py=y;P[lv].moveTo(x,y);for(let i=0;i<n;i++){a+=(R()-.5)*o.wob;const l=len/n,nx=px+Math.cos(a)*l,ny=py+Math.sin(a)*l,b=a+(R()-.5)*.6;P[lv].quadraticCurveTo(px+Math.cos(b)*l*.5,py+Math.sin(b)*l*.5,nx,ny);
+    if(o.spine)for(let k=0;k<3;k++){const t=R(),q=a+(R()<.5?1.4:-1.4),sx=px+(nx-px)*t,sy=py+(ny-py)*t;P[2].moveTo(sx,sy);P[2].lineTo(sx+Math.cos(q)*3.4,sy+Math.sin(q)*3.4)}px=nx;py=ny}
+  if(lv<2){const m=R()<.3?3:2;for(let i=0;i<m;i++)twig(P,px,py,a+(i-(m-1)/2)*(.7+R()*.4),len*(.55+R()*.35),lv+1,o)}};
+const blob=(r,n,j,sx=1,sy=1,rot=0)=>{const p=new Path2D(),g=[];for(let i=0;i<n;i++){const a=i/n*6.283,q=r*(1+(R()-.5)*j),x=Math.cos(a)*q*sx,y=Math.sin(a)*q*sy;g.push([x*Math.cos(rot)-y*Math.sin(rot),x*Math.sin(rot)+y*Math.cos(rot)])}
+  for(let i=0;i<=n;i++){const a=g[i%n],b=g[(i+1)%n],x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;i?p.quadraticCurveTo(a[0],a[1],x,y):p.moveTo(x,y)}return p};
+const make=(t,x,y)=>{const P=[new Path2D,new Path2D,new Path2D],o={t,x,y,P,s:0,a:1,th:.1+R()*.88,gone:0,W:[2,1.2,.7]};
+  if(t===0){const k=.75+R()*.6,up=-1.57+(R()-.5)*.7,r=11*k;o.r=r;o.W=[3.4*k,1.8*k,.8];
+    twig(P,Math.cos(up)*r*.8,Math.sin(up)*r*.8,up,68*k,0,{wob:.35,spine:1});const m=3+(R()*3|0);for(let i=0;i<m;i++){const a=up+3.14+(i-(m-1)/2)*.75+(R()-.5)*.3;twig(P,Math.cos(a)*r*.7,Math.sin(a)*r*.7,a,34*k,1,{wob:.7,spine:1})}
+    const b=new Path2D,q=(a,d)=>[Math.cos(up+a)*d,Math.sin(up+a)*d],[A,B,E]=[q(0,r*1.9),q(2.25,r*1.25),q(-2.25,r*1.25)];b.moveTo(...A);b.quadraticCurveTo(...q(1,r*.8),...B);b.quadraticCurveTo(...q(3.14,r*1.05),...E);b.quadraticCurveTo(...q(-1,r*.8),...A);o.body=b;o.nuc=blob(r*.45,8,.15)}
+  if(t===1){o.r=5+R()*2;o.W=[1.7,1,.6];const m=7+(R()*5|0);for(let i=0;i<m;i++){const a=i/m*6.283+R()*.4;twig(P,Math.cos(a)*3,Math.sin(a)*3,a,13+R()*13,0,{wob:.6})}o.body=blob(o.r,9,.5);o.nuc=blob(o.r*.5,8,.1)}
+  if(t===2){o.r=4;o.W=[1.5,1,.7];const m=3+(R()*3|0);for(let i=0;i<m;i++){const a=i/m*6.283+R();twig(P,Math.cos(a)*3,Math.sin(a)*3,a,9+R()*7,0,{wob:1.7})}o.body=blob(4.6,8,.3,1.5,.75,R()*3);o.nuc=blob(1.9,7,.1)}
+  if(t===3){o.r=6+R()*2;o.body=blob(o.r,10,.1);o.nuc=blob(o.r*.68,9,.15)}
+  return o};
+const vy=x=>h*(.72-.3*x/w)+Math.sin(x/130)*20;
+const build=()=>{const r=cv0.getBoundingClientRect();if(r.width<2)return;w=r.width;h=r.height;D=Math.min(2,devicePixelRatio||1);
+  for(const k of[cv0,base]){k.width=w*D;k.height=h*D}c.setTransform(D,0,0,D,0,0);cells=[];
+  const place=(t,n,gap)=>{for(let i=0,k=0;i<n&&k<n*25;k++){const x=R()*w,y=R()*(h+30);if(Math.abs(y-vy(x))<(t===3?0:22)||cells.some(o=>Math.hypot(o.x-x,o.y-y)<(o.t===t?gap:t===0||o.t===0?34:24)))continue;cells.push(make(t,x,y));i++}};
+  const A=w*h/1e4;place(0,A*.42,104);place(1,A*.55,72);place(2,A*.5,62);place(3,A*.3,34);
+  nuclei=[];for(let i=0;i<A*3;i++){const x=R()*w,y=R()*h;nuclei.push([x,y,blob(3+R()*6,8,.25,1,.6+R()*.4,R()*3)])}
+  vessel=[];for(let x=-20;x<w+40;x+=52)vessel.push([x,vy(x)+(R()<.5?-13:13)]);
+  const N=cells.filter(o=>o.t===0);links=[];N.forEach(a=>{a.out=[];N.map(b=>[Math.hypot(b.x-a.x,b.y-a.y),b]).filter(q=>q[0]>60).sort((p,q)=>p[0]-q[0]).slice(0,3).forEach(([l,b])=>{const k={a,b,l,mx:(a.x+b.x)/2+(R()-.5)*l*.6,my:(a.y+b.y)/2+(R()-.5)*l*.6};a.out.push(k);links.push(k)})});
+  cells.forEach(o=>o.s=sen(o)?1:0);paint();kick()};
+const sen=o=>o.t!==0&&o.t!==3&&!cleared&&o.th<age;
+const cell=(g,o,col,k=1)=>{g.save();g.translate(o.x,o.y);g.globalAlpha*=k;g.strokeStyle=g.fillStyle=col;if(o.s>.1&&o.t){const z=1+o.s*.35;g.scale(z,z)}
+  g.lineCap='round';const f=g.globalAlpha;[2,1,0].forEach(i=>{g.lineWidth=o.W[i];g.globalAlpha=f*[1,.85,.6][i];if(o.t!==3)g.stroke(o.P[i])});g.globalAlpha=f;g.fill(o.body);g.fillStyle=bg;g.globalAlpha=f*.62;g.fill(o.nuc);g.restore()};
+let bg='#000';
+const hexmix=(a,b,t)=>{const q=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)),A=q(a),B=q(b);return`rgb(${A.map((v,i)=>v+(B[i]-v)*t|0)})`};
+const paint=()=>{const g=base.getContext('2d'),P=C[root.dataset.theme]||C.dark;bg=getComputedStyle(root).getPropertyValue('--bg').trim();g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,w,h);
+  g.fillStyle=P[4];nuclei.forEach(n=>{g.save();g.translate(n[0],n[1]);g.fill(n[2]);g.restore()});
+  g.beginPath();for(let x=-20;x<w+20;x+=12)g.lineTo(x,vy(x));g.lineWidth=30;g.strokeStyle=P[4];g.stroke();g.lineWidth=23;g.strokeStyle=P[5];g.stroke();
+  g.fillStyle=P[1];g.globalAlpha=.5;vessel.forEach(v=>{g.beginPath();g.ellipse(v[0],v[1],10,3,-.15,0,7);g.fill()});
+  g.globalAlpha=.3;g.strokeStyle=P[0];g.lineWidth=.8;links.forEach(l=>{g.beginPath();g.moveTo(l.a.x,l.a.y);g.quadraticCurveTo(l.mx,l.my,l.b.x,l.b.y);g.stroke()});g.globalAlpha=1;
+  [1,2,3,0].forEach(t=>cells.forEach(o=>{if(o.t===t&&o.a>.02)cell(g,o,o.s>.02?hexmix(P[t],P[6],o.s):P[t],(t===0?.92:.85)*o.a)}))};
+const step=dt=>{let busy=false;cells.forEach(o=>{const t=sen(o)?1:0;if(o.gone){o.a+=(0-o.a)*Math.min(1,dt*5);if((o.gone-=dt)<=0){o.gone=0;o.s=0}busy=true}else{if(Math.abs(t-o.s)>.01||o.a<.99)busy=true;else{o.s=t;o.a=1}o.s+=(t-o.s)*Math.min(1,dt*6);o.a+=(1-o.a)*Math.min(1,dt*1.6)}});paint();return busy};
+const draw=()=>{c.clearRect(0,0,w,h);c.drawImage(base,0,0,w,h)};
+const loop=t=>{const dt=Math.min(.05,(t-prev)/1000||.016);prev=t;run=0;if(!cv0.clientWidth||!w)return;const b=step(dt);draw();if(b&&!document.hidden&&vis)go()};
+const go=()=>{if(!run)run=requestAnimationFrame(loop)},kick=()=>{prev=performance.now();go()};
+const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()});io.observe(cv0);document.addEventListener('visibilitychange',kick);
+$('#age').oninput=e=>{age=e.target.value/100;cleared=false;kick()};
+$('#clear').onclick=()=>{cells.forEach(o=>{if(o.s>.3)o.gone=.5+R()*.9});cleared=true;kick()};
+const ro=new ResizeObserver(()=>{const r=cv0.getBoundingClientRect();if(r.width>2&&(Math.abs(r.width-w)>1||Math.abs(r.height-h)>1))build()});ro.observe(cv0);
+document.addEventListener('theme',kick);
+}
+</script>
+<script>{const r=document.documentElement,b=document.getElementById('mode'),t=document.getElementById('mode-t'),set=v=>{r.dataset.theme=v;const n=v==='dark'?'Light':'Dark';t.textContent=n;b.setAttribute('aria-label','Switch to '+n.toLowerCase()+' version');document.dispatchEvent(new Event('theme'))};b.onclick=()=>{const v=r.dataset.theme==='light'?'dark':'light';set(v);try{localStorage.setItem('kv-mode',v)}catch(e){}};let v='dark';try{if(localStorage.getItem('kv-mode')==='light')v='light'}catch(e){}set(v)}</script>
+</body></html>
