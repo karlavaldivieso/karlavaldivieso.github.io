@@ -145,6 +145,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
     <span class="subhead">Recent updates</span>
 
     <div class="news-item"><div class="news-date">2027</div><div><a href="https://frm2027.org/" target="_blank" rel="noopener">Chair of the symposium "Cellular Senescence and Ageing in the Brain: From Mechanisms to Interventions" at the FENS Regional Meeting 2027, May, Istanbul, Türkiye</a></div></div>
+    <div class="news-item"><div class="news-date">2026</div><div><span class="plain">Nominated by the University of Bonn for the 76th Lindau Nobel Laureate Meeting (Physiology or Medicine) 2027, Lindau, Germany</span></div></div>
     <div class="news-item"><div class="news-date">2026</div><div><a href="https://www.skin-meeting.com/" target="_blank" rel="noopener">Finalist for the Young Investigator Award at the Skin Physiology International Meeting (SPIM) 2026, Vichy, France</a></div></div>
     <div class="news-item"><div class="news-date">2026</div><div><a href="https://smb.org.mx/ibero-icsa-2027/" target="_blank" rel="noopener">Invited to speak at the Ibero-American ICSA Meeting (Ibero ICSA) 2027 in Mexico</a></div></div>
     <div class="news-item"><div class="news-date">2026</div><div><a href="https://www.skin-meeting.com/" target="_blank" rel="noopener">Invited speaker at the Skin Physiology International Meeting (SPIM) 2026, November, Vichy, France</a></div></div>
@@ -391,7 +392,7 @@ const filterBar=(host,rows,opts,after)=>{let cur='all',q='';const bar=document.c
   $$('button',bar).forEach(b=>b.onclick=()=>{cur=b.dataset.k;$$('button',bar).forEach(x=>x.setAttribute('aria-pressed',x===b));go()});
   const i=$('input',bar);if(i)i.oninput=()=>{q=i.value.trim().toLowerCase();go()};go()};
 
-const news=$$('.news-item'),nk='talk award talk talk pub talk award pub job press award award award job'.split(' ');news.forEach((n,i)=>n.dataset.k=nk[i]||'');
+const news=$$('.news-item'),nk='talk award award talk talk pub talk award pub job press award award award job'.split(' ');news.forEach((n,i)=>n.dataset.k=nk[i]||'');
 filterBar(news[0],news,[['all','All'],['pub','Publications'],['award','Awards'],['talk','Talks and meetings'],['job','Positions']]);
 const aw=$$('.list-row');aw.forEach(r=>{const t=r.textContent;r.dataset.k=/Travel/.test(t)?'travel':/Best|Directors|Nominated/.test(t)?'prize':'grant'});
 filterBar(aw[0],aw,[['all','All'],['prize','Prizes and nominations'],['travel','Travel awards'],['grant','Grants and scholarships']]);
