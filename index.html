@@ -58,7 +58,7 @@ input[type=range]{accent-color:var(--acc);width:min(340px,60vw);height:44px;curs
 .who{grid-area:1/2;padding:56px 48px 24px;max-width:680px}
 h1{font-size:clamp(40px,5vw,68px)}
 .bio{grid-area:2/2;padding:0 48px 48px;font-size:16px}
-.stage canvas{position:relative;inset:auto;grid-area:3/1/4/3;height:380px}
+.stage canvas{position:relative;inset:auto;grid-area:3/1/4/3;height:440px}
 .ctl{grid-area:4/1/5/3;padding:20px 48px 40px}
 @media(max-width:820px){
  #panel-home.active{grid-template-columns:minmax(0,1fr)}
@@ -81,7 +81,7 @@ h2{font:var(--w) clamp(34px,4.6vw,56px)/1.05 var(--disp);margin:0 0 6px;letter-s
 .news-item a{text-decoration-color:var(--mut);text-underline-offset:4px;text-decoration-thickness:1px}.news-item a:hover,.pub-title a:hover{color:var(--acc)}
 .news-item.rep .news-date,.list-row.rep .yr{visibility:hidden}
 
-.years{display:grid;grid-template-columns:repeat(6,1fr);background:var(--bg2);padding:24px 20px 14px;margin-bottom:12px}
+.years{display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg2);padding:24px 20px 14px;margin-bottom:12px}
 .years div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;color:var(--mut);font-size:14px}
 .years button{width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);background:none;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
 .years button::after{content:'';position:absolute;inset:13px;border-radius:50%;background:var(--two);opacity:.55}
@@ -140,6 +140,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
     <h2>News</h2>
     <span class="subhead">Recent updates</span>
 
+    <div class="news-item"><div class="news-date">2027</div><div><a href="https://frm2027.org/" target="_blank" rel="noopener">Chair of the symposium "Cellular Senescence and Ageing in the Brain: From Mechanisms to Interventions" at the FENS Regional Meeting 2027, May, Istanbul, Türkiye</a></div></div>
     <div class="news-item"><div class="news-date">2026</div><div><a href="https://www.skin-meeting.com/" target="_blank" rel="noopener">Finalist for the Young Investigator Award at the Skin Physiology International Meeting (SPIM) 2026, Vichy, France</a></div></div>
     <div class="news-item"><div class="news-date">2026</div><div><a href="https://smb.org.mx/ibero-icsa-2027/" target="_blank" rel="noopener">Invited to speak at the Ibero-American ICSA Meeting (Ibero ICSA) 2027 in Mexico</a></div></div>
     <div class="news-item"><div class="news-date">2026</div><div><a href="https://www.skin-meeting.com/" target="_blank" rel="noopener">Invited speaker at the Skin Physiology International Meeting (SPIM) 2026, November, Vichy, France</a></div></div>
@@ -248,21 +249,22 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
     <span class="subhead">Positions, training &amp; activities</span>
 
     <h3>Professional Experience</h3>
-    <div class="role-block"><div class="when">01/02/2026 – present</div><div class="what">Postdoctoral Researcher</div><div class="where">German Center for Neurodegenerative Diseases (DZNE) and University Hospital Bonn, Bonn, Germany</div></div>
-    <div class="role-block"><div class="when">01/01/2025 – 31/01/2026</div><div class="what">Postdoctoral Research Fellow</div><div class="where">Mayo Clinic, Rochester, MN, USA</div></div>
-    <div class="role-block"><div class="when">01/07/2024 – 31/12/2024</div><div class="what">Postdoctoral Researcher</div><div class="where">Ludwig Boltzmann Institute for Experimental and Clinical Traumatology, Vienna, Austria</div></div>
-    <div class="role-block"><div class="when">01/01/2021 – 30/06/2024</div><div class="what">Doctoral Candidate</div><div class="where">Ludwig Boltzmann Research Group – Senescence and Healing of Wounds, Vienna, Austria</div></div>
+    <div class="role-block"><div class="when">2026 – present</div><div class="what">Postdoctoral Researcher</div><div class="where">German Center for Neurodegenerative Diseases (DZNE) and University Hospital Bonn, Bonn, Germany</div></div>
+    <div class="role-block"><div class="when">2025 – 2026</div><div class="what">Postdoctoral Research Fellow</div><div class="where">Mayo Clinic, Rochester, MN, USA</div></div>
+    <div class="role-block"><div class="when">2024</div><div class="what">Postdoctoral Researcher</div><div class="where">Ludwig Boltzmann Institute for Experimental and Clinical Traumatology, Vienna, Austria</div></div>
+    <div class="role-block"><div class="when">2021 – 2024</div><div class="what">Doctoral Candidate</div><div class="where">Ludwig Boltzmann Research Group – Senescence and Healing of Wounds, Vienna, Austria</div></div>
 
     <h3>Additional Research Experience</h3>
     <div class="role-block"><div class="when">2022</div><div class="what">Visiting Researcher</div><div class="where">HHMI Janelia Research Campus, Ashburn, VA, USA</div></div>
 
     <h3>Education</h3>
-    <div class="role-block"><div class="when">PhD (viva: June 2024)</div><div class="what">PhD in Life Sciences — Graduated with Distinction</div><div class="where">University of Natural Resources and Life Sciences (BOKU), Vienna, Austria<br>Thesis: The relationship between senescent cells and wound healing</div></div>
+    <div class="role-block"><div class="when">2024</div><div class="what">PhD in Life Sciences — Graduated with Distinction</div><div class="where">University of Natural Resources and Life Sciences (BOKU), Vienna, Austria<br>Thesis: The relationship between senescent cells and wound healing</div></div>
     <div class="role-block"><div class="when">2020</div><div class="what">MSc in Cellular and Molecular Biology</div><div class="where">University of Salamanca, Salamanca, Spain<br>Research project: Functional analysis of Cdc14 phosphatase in response to DNA damage</div></div>
     <div class="role-block"><div class="when">2018</div><div class="what">BSc in Biology</div><div class="where">International University of Ecuador (UIDE), Quito, Ecuador</div></div>
 
     <h3>Invited Presentations &amp; Conference Activity</h3>
     <ul class="plain">
+      <li>FENS Regional Meeting 2027, Istanbul, Türkiye <strong>(Symposium Chair: Cellular Senescence and Ageing in the Brain: From Mechanisms to Interventions)</strong></li>
       <li>EACR Conference: Chromosomes in Crisis 2026, Berlin, Germany <strong>(EACR Travel Grant)</strong></li>
       <li>Cold Spring Harbor Laboratory Meeting: Mechanisms of Aging 2026, NY, USA</li>
       <li>Young ICSA Symposium 2026, Salamanca, Spain</li>
@@ -378,27 +380,27 @@ const filterBar=(host,rows,opts,after)=>{let cur='all',q='';const bar=document.c
   $$('button',bar).forEach(b=>b.onclick=()=>{cur=b.dataset.k;$$('button',bar).forEach(x=>x.setAttribute('aria-pressed',x===b));go()});
   const i=$('input',bar);if(i)i.oninput=()=>{q=i.value.trim().toLowerCase();go()};go()};
 
-const news=$$('.news-item'),nk='award talk talk pub talk award pub job press award award award job'.split(' ');news.forEach((n,i)=>n.dataset.k=nk[i]||'');
+const news=$$('.news-item'),nk='talk award talk talk pub talk award pub job press award award award job'.split(' ');news.forEach((n,i)=>n.dataset.k=nk[i]||'');
 filterBar(news[0],news,[['all','All'],['pub','Publications'],['award','Awards'],['talk','Talks and meetings'],['job','Positions']]);
 const aw=$$('.list-row');aw.forEach(r=>{const t=r.textContent;r.dataset.k=/Travel/.test(t)?'travel':/Best|Directors/.test(t)?'prize':'grant'});
 filterBar(aw[0],aw,[['all','All'],['prize','Prizes'],['travel','Travel awards'],['grant','Grants and scholarships']]);
 
 /* ---------- publications ---------- */
-const pubs=$$('.pub'),topic=['skin','aging','skin','aging','aging','skin','skin','skin','skin'];
+const pubs=$$('.pub');
 pubs.forEach((p,i)=>{const m=$('.pub-meta',p),first=/^Valdivieso/.test(m.textContent.trim()),note=$('.pub-note',p);p.id='pub-'+(i+1);
-  p.y=+m.textContent.match(/\((20\d\d)\)/)[1];p.first=first;p.dataset.k=(topic[i]||'')+(first?' first':'');
+  p.y=+m.textContent.match(/\((20\d\d)\)/)[1];p.first=first;p.dataset.k=first?'first':'';
   const s=document.createElement('span');s.textContent=note.textContent;note.replaceChildren(s);
   const b=document.createElement('button');b.className='more';b.onclick=()=>open(p,!p.classList.contains('open'));const d=document.createElement('div'),l=$('.pub-title a',p),o=document.createElement('a');d.className='acts';o.href=l.href;o.target='_blank';o.rel='noopener';o.textContent='Open publication';o.setAttribute('aria-label','Open publication: '+l.textContent);d.append(o,b);note.before(d);p.btn=b});
 const open=(p,o)=>{p.classList.toggle('open',o);p.btn.textContent=o?'Hide summary':'Read summary';p.btn.setAttribute('aria-expanded',o)};
 pubs.forEach((p,i)=>open(p,i===1));
 const yrs=document.createElement('div');yrs.className='years';const key=document.createElement('p');key.className='key';
 const hint='Each cell is one publication. Filled cells are first-author publications. Select a cell to open its summary.';key.textContent=hint;
-for(let y=2021;y<=2026;y++){const c=document.createElement('div');pubs.filter(p=>p.y===y).forEach(p=>{const b=document.createElement('button'),t=$('.pub-title',p).textContent;b.className=p.first?'first':'';b.setAttribute('aria-label',t);p.dot=b;
+for(const y of [...new Set(pubs.map(p=>p.y))].sort()){const c=document.createElement('div');pubs.filter(p=>p.y===y).forEach(p=>{const b=document.createElement('button'),t=$('.pub-title',p).textContent;b.className=p.first?'first':'';b.setAttribute('aria-label',t);p.dot=b;
     b.onmouseenter=b.onfocus=()=>key.textContent=t+' ('+y+')';b.onmouseleave=b.onblur=()=>key.textContent=hint;
     b.onclick=()=>{pubs.forEach(x=>x.dot.classList.toggle('on',x===p));open(p,true);p.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});p.classList.add('flash');setTimeout(()=>p.classList.remove('flash'),1500)};c.append(b)});
   c.append(String(y));yrs.append(c)}
 pubs[0].before(yrs,key);
-filterBar(yrs,pubs,[['all','All'],['first','First author'],['skin','Skin and regeneration'],['aging','Aging']],()=>pubs.forEach(p=>{p.dot.classList.toggle('off',p.hidden);p.dot.disabled=p.hidden}));
+filterBar(yrs,pubs,[['all','All'],['first','First author']],()=>pubs.forEach(p=>{p.dot.classList.toggle('off',p.hidden);p.dot.disabled=p.hidden}));
 
 /* ---------- CV: sections and map ---------- */
 const cv=$('#panel-cv .panel-inner');
@@ -408,9 +410,10 @@ all.onclick=()=>{const o=!$$('details',cv).every(d=>d.open);$$('details',cv).for
 const P=[['Quito, Ecuador',-.18,-78.47,'BSc in Biology, International University of Ecuador (2018)',1],
 ['Salamanca, Spain',40.97,-5.66,'MSc in Cellular and Molecular Biology, University of Salamanca (2020). Young ICSA Symposium and SENESCEL Conference (2026)',1],
 ['Vienna, Austria',48.2,16.37,'PhD in Life Sciences, BOKU, and Ludwig Boltzmann research (2021 to 2024)',1],
-['Rochester, MN, USA',44.02,-92.47,'Postdoctoral Research Fellow, Mayo Clinic (2025 to January 2026)',1],
-['Bonn, Germany',50.73,7.1,'Postdoctoral Researcher, DZNE and University Hospital Bonn (since February 2026)',1],
+['Rochester, MN, USA',44.02,-92.47,'Postdoctoral Research Fellow, Mayo Clinic (2025 to 2026)',1],
+['Bonn, Germany',50.73,7.1,'Postdoctoral Researcher, DZNE and University Hospital Bonn (since 2026)',1],
 ['Ashburn, VA, USA',39.07,-77.47,'Visiting Researcher, HHMI Janelia Research Campus (2022)'],
+['Istanbul, Türkiye',41.01,28.98,'Symposium chair, FENS Regional Meeting (May 2027)'],
 ['Berlin, Germany',52.52,13.4,'EACR Conference: Chromosomes in Crisis (2026)'],['Vichy, France',46.13,3.42,'Skin Physiology International Meeting (2026)'],
 ['Cold Spring Harbor, NY, USA',40.87,-73.46,'Mechanisms of Aging (2026)'],['Gleneden Beach, OR, USA',44.88,-124.03,'Montagna Symposium (2025)'],
 ['Matrei am Brenner, Austria',47.13,11.45,'FEBS Advanced Course: Immunology, Metabolism and Ageing (2025)'],['Singapore',1.35,103.8,'FEBS-IUBMB-ENABLE Conference (2024)'],
@@ -437,46 +440,45 @@ svg.onpointermove=near;svg.onpointerdown=near;pick(4);const ro2=new ResizeObserv
 $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText('karla.valdivieso@dzne.de');e.target.textContent='Email address copied'}catch(x){e.target.textContent='Select the address above to copy it'}setTimeout(()=>e.target.textContent='Copy email address',2200)};
 
 /* ---------- brain tissue on the home page ---------- */
-const cv0=$('#tissue'),c=cv0.getContext('2d'),base=document.createElement('canvas'),R=Math.random;
+const cv0=$('#tissue'),c=cv0.getContext('2d'),R=Math.random;
 /* neurons, astrocytes, microglia, T cells, faint nuclei, vessel, senescent cells */
 const C={dark:['#ecebe7','#7f97a5','#a99cc0','#c9d6a8','#30353b','#22262a','#ef9a68'],light:['#2b3036','#5f8296','#8a76ab','#6f8040','#dadddc','#e9ebea','#cf5a22']};
 let w=0,h=0,D=1,cells=[],links=[],nuclei=[],vessel=[],age=.35,run=0,prev=0,cleared=false,vis=true;
-const twig=(P,x,y,a,len,lv,o)=>{const n=4;let px=x,py=y;P[lv].moveTo(x,y);for(let i=0;i<n;i++){a+=(R()-.5)*o.wob;const l=len/n,nx=px+Math.cos(a)*l,ny=py+Math.sin(a)*l,b=a+(R()-.5)*.6;P[lv].quadraticCurveTo(px+Math.cos(b)*l*.5,py+Math.sin(b)*l*.5,nx,ny);
-    if(o.spine)for(let k=0;k<3;k++){const t=R(),q=a+(R()<.5?1.4:-1.4),sx=px+(nx-px)*t,sy=py+(ny-py)*t;P[2].moveTo(sx,sy);P[2].lineTo(sx+Math.cos(q)*3.4,sy+Math.sin(q)*3.4)}px=nx;py=ny}
+const twig=(P,x,y,a,len,lv,o)=>{const n=4;let px=x,py=y;P[lv].moveTo(x,y);for(let i=0;i<n;i++){a+=(R()-.5)*o.wob*(lv>1&&o.spine?.6:1);const l=len/n,nx=px+Math.cos(a)*l,ny=py+Math.sin(a)*l,b=a+(R()-.5)*.25;P[lv].quadraticCurveTo(px+Math.cos(b)*l*.5,py+Math.sin(b)*l*.5,nx,ny);
+    if(o.spine&&lv<2)for(let k=0;k<2;k++){const t=R(),q=a+(R()<.5?1.4:-1.4),sx=px+(nx-px)*t,sy=py+(ny-py)*t;P[2].moveTo(sx,sy);P[2].lineTo(sx+Math.cos(q)*(3+(1-lv)*1.6),sy+Math.sin(q)*(3+(1-lv)*1.6))}px=nx;py=ny}
   if(lv<2){const m=R()<.3?3:2;for(let i=0;i<m;i++)twig(P,px,py,a+(i-(m-1)/2)*(.7+R()*.4),len*(.55+R()*.35),lv+1,o)}};
 const blob=(r,n,j,sx=1,sy=1,rot=0)=>{const p=new Path2D(),g=[];for(let i=0;i<n;i++){const a=i/n*6.283,q=r*(1+(R()-.5)*j),x=Math.cos(a)*q*sx,y=Math.sin(a)*q*sy;g.push([x*Math.cos(rot)-y*Math.sin(rot),x*Math.sin(rot)+y*Math.cos(rot)])}
   for(let i=0;i<=n;i++){const a=g[i%n],b=g[(i+1)%n],x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;i?p.quadraticCurveTo(a[0],a[1],x,y):p.moveTo(x,y)}return p};
 const make=(t,x,y)=>{const P=[new Path2D,new Path2D,new Path2D],o={t,x,y,P,s:0,a:1,th:.1+R()*.88,gone:0,W:[2,1.2,.7]};
-  if(t===0){const k=.75+R()*.6,up=-1.57+(R()-.5)*.7,r=11*k;o.r=r;o.W=[3.4*k,1.8*k,.8];
+  if(t===0){const k=1.15+R()*.7,up=-1.57+(R()-.5)*.7,r=11*k;o.r=r;o.W=[3.6*k,2*k,1.25];
     twig(P,Math.cos(up)*r*.8,Math.sin(up)*r*.8,up,68*k,0,{wob:.35,spine:1});const m=3+(R()*3|0);for(let i=0;i<m;i++){const a=up+3.14+(i-(m-1)/2)*.75+(R()-.5)*.3;twig(P,Math.cos(a)*r*.7,Math.sin(a)*r*.7,a,34*k,1,{wob:.7,spine:1})}
     const b=new Path2D,q=(a,d)=>[Math.cos(up+a)*d,Math.sin(up+a)*d],[A,B,E]=[q(0,r*1.9),q(2.25,r*1.25),q(-2.25,r*1.25)];b.moveTo(...A);b.quadraticCurveTo(...q(1,r*.8),...B);b.quadraticCurveTo(...q(3.14,r*1.05),...E);b.quadraticCurveTo(...q(-1,r*.8),...A);o.body=b;o.nuc=blob(r*.45,8,.15)}
-  if(t===1){o.r=5+R()*2;o.W=[1.7,1,.6];const m=7+(R()*5|0);for(let i=0;i<m;i++){const a=i/m*6.283+R()*.4;twig(P,Math.cos(a)*3,Math.sin(a)*3,a,13+R()*13,0,{wob:.6})}o.body=blob(o.r,9,.5);o.nuc=blob(o.r*.5,8,.1)}
-  if(t===2){o.r=4;o.W=[1.5,1,.7];const m=3+(R()*3|0);for(let i=0;i<m;i++){const a=i/m*6.283+R();twig(P,Math.cos(a)*3,Math.sin(a)*3,a,9+R()*7,0,{wob:1.7})}o.body=blob(4.6,8,.3,1.5,.75,R()*3);o.nuc=blob(1.9,7,.1)}
-  if(t===3){o.r=6+R()*2;o.body=blob(o.r,10,.1);o.nuc=blob(o.r*.68,9,.15)}
+  if(t===1){o.r=7+R()*2.5;o.W=[2.6,1.7,1.1];const m=7+(R()*5|0);for(let i=0;i<m;i++){const a=i/m*6.283+R()*.4;twig(P,Math.cos(a)*3,Math.sin(a)*3,a,18+R()*16,0,{wob:.6})}o.body=blob(o.r,9,.5);o.nuc=blob(o.r*.5,8,.1)}
+  if(t===2){o.r=5.5;o.W=[2.3,1.6,1.1];const m=3+(R()*3|0);for(let i=0;i<m;i++){const a=i/m*6.283+R();twig(P,Math.cos(a)*3,Math.sin(a)*3,a,13+R()*9,0,{wob:1.7})}o.body=blob(6.4,8,.3,1.5,.75,R()*3);o.nuc=blob(2.6,7,.1)}
+  if(t===3){o.r=8+R()*2.5;o.body=blob(o.r,10,.1);o.nuc=blob(o.r*.68,9,.15)}
   return o};
 const vy=x=>h*(.72-.3*x/w)+Math.sin(x/130)*20;
-const build=()=>{const r=cv0.getBoundingClientRect();if(r.width<2)return;w=r.width;h=r.height;D=Math.min(2,devicePixelRatio||1);
-  for(const k of[cv0,base]){k.width=w*D;k.height=h*D}c.setTransform(D,0,0,D,0,0);cells=[];
-  const place=(t,n,gap)=>{for(let i=0,k=0;i<n&&k<n*25;k++){const x=R()*w,y=R()*(h+30);if(Math.abs(y-vy(x))<(t===3?0:22)||cells.some(o=>Math.hypot(o.x-x,o.y-y)<(o.t===t?gap:t===0||o.t===0?34:24)))continue;cells.push(make(t,x,y));i++}};
-  const A=w*h/1e4;place(0,A*.42,104);place(1,A*.55,72);place(2,A*.5,62);place(3,A*.3,34);
-  nuclei=[];for(let i=0;i<A*3;i++){const x=R()*w,y=R()*h;nuclei.push([x,y,blob(3+R()*6,8,.25,1,.6+R()*.4,R()*3)])}
+const build=()=>{const r=cv0.getBoundingClientRect();if(r.width<2)return;w=r.width;h=r.height;D=Math.min(3,Math.max(2,devicePixelRatio||1));
+  cv0.width=Math.round(w*D);cv0.height=Math.round(h*D);cells=[];
+  const place=(t,n)=>{for(let i=0;i<n;i++){let best=null,bd=-1;for(let k=0;k<24;k++){const x=R()*w,y=R()*(h+30);if(t!==3&&Math.abs(y-vy(x))<24)continue;let d=1e9;cells.forEach(o=>{const q=Math.hypot(o.x-x,(o.y-y)*(t===0?.7:1))*(o.t===t?1:1.7);if(q<d)d=q});if(d>bd){bd=d;best=[x,y]}}if(best)cells.push(make(t,...best))}};
+  const A=w*h/1e4;place(0,A*.24);place(1,A*.3);place(2,A*.26);place(3,A*.16);
+  nuclei=[];for(let i=0;i<A*1.6;i++){const x=R()*w,y=R()*h;nuclei.push([x,y,blob(3+R()*6,8,.25,1,.6+R()*.4,R()*3)])}
   vessel=[];for(let x=-20;x<w+40;x+=52)vessel.push([x,vy(x)+(R()<.5?-13:13)]);
   const N=cells.filter(o=>o.t===0);links=[];N.forEach(a=>{a.out=[];N.map(b=>[Math.hypot(b.x-a.x,b.y-a.y),b]).filter(q=>q[0]>60).sort((p,q)=>p[0]-q[0]).slice(0,3).forEach(([l,b])=>{const k={a,b,l,mx:(a.x+b.x)/2+(R()-.5)*l*.6,my:(a.y+b.y)/2+(R()-.5)*l*.6};a.out.push(k);links.push(k)})});
   cells.forEach(o=>o.s=sen(o)?1:0);paint();kick()};
 const sen=o=>o.t!==0&&o.t!==3&&!cleared&&o.th<age;
 const cell=(g,o,col,k=1)=>{g.save();g.translate(o.x,o.y);g.globalAlpha*=k;g.strokeStyle=g.fillStyle=col;if(o.s>.1&&o.t){const z=1+o.s*.35;g.scale(z,z)}
-  g.lineCap='round';const f=g.globalAlpha;[2,1,0].forEach(i=>{g.lineWidth=o.W[i];g.globalAlpha=f*[1,.85,.6][i];if(o.t!==3)g.stroke(o.P[i])});g.globalAlpha=f;g.fill(o.body);g.fillStyle=bg;g.globalAlpha=f*.62;g.fill(o.nuc);g.restore()};
+  g.lineCap='round';const f=g.globalAlpha;[2,1,0].forEach(i=>{g.lineWidth=o.W[i];g.globalAlpha=f*[1,.95,.85][i];if(o.t!==3)g.stroke(o.P[i])});g.globalAlpha=f;g.fill(o.body);g.fillStyle=bg;g.globalAlpha=f*.62;g.fill(o.nuc);g.restore()};
 let bg='#000';
 const hexmix=(a,b,t)=>{const q=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)),A=q(a),B=q(b);return`rgb(${A.map((v,i)=>v+(B[i]-v)*t|0)})`};
-const paint=()=>{const g=base.getContext('2d'),P=C[root.dataset.theme]||C.dark;bg=getComputedStyle(root).getPropertyValue('--bg').trim();g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,w,h);
+const paint=()=>{const g=c,P=C[root.dataset.theme]||C.dark;bg=getComputedStyle(root).getPropertyValue('--bg').trim();g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,w,h);
   g.fillStyle=P[4];nuclei.forEach(n=>{g.save();g.translate(n[0],n[1]);g.fill(n[2]);g.restore()});
   g.beginPath();for(let x=-20;x<w+20;x+=12)g.lineTo(x,vy(x));g.lineWidth=30;g.strokeStyle=P[4];g.stroke();g.lineWidth=23;g.strokeStyle=P[5];g.stroke();
   g.fillStyle=P[1];g.globalAlpha=.5;vessel.forEach(v=>{g.beginPath();g.ellipse(v[0],v[1],10,3,-.15,0,7);g.fill()});
-  g.globalAlpha=.3;g.strokeStyle=P[0];g.lineWidth=.8;links.forEach(l=>{g.beginPath();g.moveTo(l.a.x,l.a.y);g.quadraticCurveTo(l.mx,l.my,l.b.x,l.b.y);g.stroke()});g.globalAlpha=1;
-  [1,2,3,0].forEach(t=>cells.forEach(o=>{if(o.t===t&&o.a>.02)cell(g,o,o.s>.02?hexmix(P[t],P[6],o.s):P[t],(t===0?.92:.85)*o.a)}))};
+  g.globalAlpha=.28;g.strokeStyle=P[0];g.lineWidth=1.2;links.forEach(l=>{g.beginPath();g.moveTo(l.a.x,l.a.y);g.quadraticCurveTo(l.mx,l.my,l.b.x,l.b.y);g.stroke()});g.globalAlpha=1;
+  [1,2,3,0].forEach(t=>cells.forEach(o=>{if(o.t===t&&o.a>.02)cell(g,o,o.s>.02?hexmix(P[t],P[6],o.s):P[t],o.a)}))};
 const step=dt=>{let busy=false;cells.forEach(o=>{const t=sen(o)?1:0;if(o.gone){o.a+=(0-o.a)*Math.min(1,dt*5);if((o.gone-=dt)<=0){o.gone=0;o.s=0}busy=true}else{if(Math.abs(t-o.s)>.01||o.a<.99)busy=true;else{o.s=t;o.a=1}o.s+=(t-o.s)*Math.min(1,dt*6);o.a+=(1-o.a)*Math.min(1,dt*1.6)}});paint();return busy};
-const draw=()=>{c.clearRect(0,0,w,h);c.drawImage(base,0,0,w,h)};
-const loop=t=>{const dt=Math.min(.05,(t-prev)/1000||.016);prev=t;run=0;if(!cv0.clientWidth||!w)return;const b=step(dt);draw();if(b&&!document.hidden&&vis)go()};
+const loop=t=>{const dt=Math.min(.05,(t-prev)/1000||.016);prev=t;run=0;if(!cv0.clientWidth||!w)return;const b=step(dt);if(b&&!document.hidden&&vis)go()};
 const go=()=>{if(!run)run=requestAnimationFrame(loop)},kick=()=>{prev=performance.now();go()};
 const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()});io.observe(cv0);document.addEventListener('visibilitychange',kick);
 $('#age').oninput=e=>{age=e.target.value/100;cleared=false;kick()};
